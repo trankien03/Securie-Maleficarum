@@ -19,6 +19,12 @@ public class UI_SkillTreeSlot : MonoBehaviour , IPointerEnterHandler , IPointerE
     [SerializeField] private string skillDescriptionVN;
     [SerializeField] private Color lockedSkillColor;
 
+    [Header("Look")]
+    [SerializeField] private string displayName; // shown to the player, skillName is the key in the save file
+    [SerializeField] private Image frame;
+    [SerializeField] private Color lockedFrameColor = Color.gray;
+    [SerializeField] private Color unlockedFrameColor = Color.white;
+
 
     public bool unlocked;
 
@@ -40,15 +46,20 @@ public class UI_SkillTreeSlot : MonoBehaviour , IPointerEnterHandler , IPointerE
         skillImage = GetComponent<Image>();
         ui = GetComponentInParent<UI>();
 
-        skillImage.color = lockedSkillColor;
+        UpdateLook();
+    }
 
-        if (unlocked)
-            skillImage.color = Color.white;
+    private void UpdateLook()
+    {
+        skillImage.color = unlocked ? Color.white : lockedSkillColor;
+
+        if (frame != null)
+            frame.color = unlocked ? unlockedFrameColor : lockedFrameColor;
     }
 
     public void UnlockSkillSlot()
     {
-        if (PlayerManager.instance.HaveEnoughMoney(skillCost) == false)
+        if (unlocked)
             return;
 
         for (int i = 0; i < shouldBeUnlocked.Length; i++)
@@ -70,12 +81,16 @@ public class UI_SkillTreeSlot : MonoBehaviour , IPointerEnterHandler , IPointerE
             }
         }
 
+        // HaveEnoughMoney also takes the money, so it has to be the last check
+        if (PlayerManager.instance.HaveEnoughMoney(skillCost) == false)
+            return;
+
         unlocked = true;
-        skillImage.color = Color.white;
+        UpdateLook();
     }
     public void OnPointerEnter(PointerEventData eventData)
     {
-        ui.skillToolTip.ShowToolTip(skillDescription,skillName,skillCost);
+        ui.skillToolTip.ShowToolTip(skillDescription, string.IsNullOrEmpty(displayName) ? skillName : displayName, skillCost);
     }
 
     public void OnPointerExit(PointerEventData eventData)

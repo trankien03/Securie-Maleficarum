@@ -4,27 +4,27 @@ using UnityEngine;
 
 public class AfterImageFX : MonoBehaviour
 {
-    private SpriteRenderer sr;
-    private float colorLooseRate;
+    private SpriteRenderer spriteRenderer;
+    private float fadeSpeed;
 
 
-    public void SetupAfterImage(float _loosingSpeed, Sprite _spriteImage)
+    public void SetupAfterImage(float _fadeSpeed, Sprite _sprite)
     {
-        sr = GetComponent<SpriteRenderer>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
 
-        sr.sprite = _spriteImage;
-        colorLooseRate = _loosingSpeed;
+        spriteRenderer.sprite = _sprite;
+        fadeSpeed = _fadeSpeed;
 
 
     }
 
     private void Update()
     {
-        float alpha = sr.color.a - colorLooseRate * Time.deltaTime;
-        sr.color = new Color(sr.color.r, sr.color.g, sr.color.b, alpha);
+        float alpha = spriteRenderer.color.a - fadeSpeed * Time.deltaTime;
+        spriteRenderer.color = new Color(spriteRenderer.color.r, spriteRenderer.color.g, spriteRenderer.color.b, alpha);
 
 
-        if (sr.color.a <= 0)
+        if (spriteRenderer.color.a <= 0)
             Destroy(gameObject);
     }
 }

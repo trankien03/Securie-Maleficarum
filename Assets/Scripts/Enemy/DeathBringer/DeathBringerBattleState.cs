@@ -6,7 +6,7 @@ public class DeathBringerBattleState : EnemyState
 {
     private Enemy_DeathBringer enemy;
     private Transform player;
-    private int moveDir;
+    private int moveDirection;
 
     public DeathBringerBattleState(Enemy _enemyBase, EnemyStateMachine _stateMachine, string _animBoolName, Enemy_DeathBringer _enemy) : base(_enemyBase, _stateMachine, _animBoolName)
     {
@@ -35,7 +35,7 @@ public class DeathBringerBattleState : EnemyState
 
             if (enemy.IsPlayerDetected().distance < enemy.attackDistance)
             {
-                if (CanAttack())
+                if (enemy.CanAttack())
                     stateMachine.ChangeState(enemy.attackState);
                 else
                     stateMachine.ChangeState(enemy.idleState);
@@ -43,30 +43,18 @@ public class DeathBringerBattleState : EnemyState
         }
 
         if (player.position.x > enemy.transform.position.x)
-            moveDir = 1;
+            moveDirection = 1;
         else if (player.position.x < enemy.transform.position.x)
-            moveDir = -1;
+            moveDirection = -1;
 
         if (enemy.IsPlayerDetected() && enemy.IsPlayerDetected().distance < enemy.attackDistance - .1f)
             return;
 
-        enemy.SetVelocity(enemy.moveSpeed * moveDir, rb.velocity.y);
+        enemy.SetGroundVelocity(enemy.moveSpeed * moveDirection);
     }
 
     public override void Exit()
     {
         base.Exit();
-    }
-
-    private bool CanAttack()
-    {
-        if (Time.time >= enemy.lastTimeAttacked + enemy.attackCooldown)
-        {
-            enemy.attackCooldown = Random.Range(enemy.minAttackCooldown, enemy.maxAttackCooldown);
-            enemy.lastTimeAttacked = Time.time;
-            return true;
-        }
-
-        return false;
     }
 }

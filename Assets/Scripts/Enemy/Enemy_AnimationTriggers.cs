@@ -24,7 +24,7 @@ public class Enemy_AnimationTriggers : MonoBehaviour
             }
         }
     }
-    private void SpeicalAttackTrigger()
+    private void SpecialAttackTrigger()
     {
         enemy.AnimationSpecialAttackTrigger();
     }

@@ -14,7 +14,7 @@ public class PlayerCounterAttackState : PlayerState
 
         canCreateClone = true;
         stateTimer = player.counterAttackDuration;
-        player.anim.SetBool("SuccessfulCounterAttack", false);
+        player.animator.SetBool("SuccessfulCounterAttack", false);
     }
 
     public override void Exit()
@@ -38,7 +38,7 @@ public class PlayerCounterAttackState : PlayerState
             if (hit.GetComponent<Arrow_Controller>() != null)
             {
                 hit.GetComponent<Arrow_Controller>().FlipArrow();
-                SuccesfulCounterAttack();
+                SuccessfulCounterAttack();
             }
 
 
@@ -46,7 +46,7 @@ public class PlayerCounterAttackState : PlayerState
             {
                 if (hit.GetComponent<Enemy>().CanBeStunned())
                     {
-                        SuccesfulCounterAttack();
+                        SuccessfulCounterAttack();
 
                         player.skill.parry.UseSkill(); // goint to use to restore health on parry
 
@@ -63,9 +63,9 @@ public class PlayerCounterAttackState : PlayerState
             stateMachine.ChangeState(player.idleState);
     }
 
-    private void SuccesfulCounterAttack()
+    private void SuccessfulCounterAttack()
     {
         stateTimer = 10; // any value bigger than 1
-        player.anim.SetBool("SuccessfulCounterAttack", true);
+        player.animator.SetBool("SuccessfulCounterAttack", true);
     }
 }

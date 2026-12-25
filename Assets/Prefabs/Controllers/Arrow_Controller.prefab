@@ -4916,7 +4916,7 @@ MonoBehaviour:
   damage: 25
   targetLayerName: Player
   xVelocity: 8
-  rb: {fileID: 3020597457762813651}
+  rigidBody: {fileID: 3020597457762813651}
   canMove: 1
   flipped: 0
 --- !u!70 &3020597457762813648

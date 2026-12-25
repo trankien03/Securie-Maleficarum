@@ -6,10 +6,6 @@ using UnityEngine;
 public class Enemy_DeathBringer : Enemy
 {
     #region States
-    public DeathBringerBattleState battleState { get ; private set; }
-    public DeathBringerAttackState attackState { get ; private set; }
-    public DeathBringerIdleState idleState { get ; private set; }
-    public DeathBringerDeadState deadState { get ; private set; }
     public DeathBringerSpellCastState spellCastState { get ; private set; }
     public DeathBringerTeleportState teleportState { get ; private set; }
 
@@ -34,36 +30,19 @@ public class Enemy_DeathBringer : Enemy
     {
         base.Awake();
 
-        SetupDefailtFacingDir(-1);
+        SetDefaultFacingDirection(-1);
 
         idleState = new DeathBringerIdleState(this, stateMachine, "Idle", this);
 
         battleState = new DeathBringerBattleState(this, stateMachine, "Move", this);
         attackState = new DeathBringerAttackState(this, stateMachine, "Attack", this);
 
-        deadState = new DeathBringerDeadState(this, stateMachine, "Idle", this);
+        deadState = new EnemyDeadState(this, stateMachine, "Idle");
         spellCastState = new DeathBringerSpellCastState(this, stateMachine, "SpellCast", this);
         teleportState = new DeathBringerTeleportState(this, stateMachine, "Teleport", this);
     }
 
-    protected override void Start()
-    {
-        base.Start();
-
-        stateMachine.Initialize(idleState);
-    }
-
-    protected override void Update()
-    {
-        base.Update();
-    }
-    public override void Die()
-    {
-        base.Die();
-        GameConditionManager.instance.addingBossCount();
-        stateMachine.ChangeState(deadState);
-
-    }
+    protected override void CountDeath() => GameConditionManager.instance.AddBossDeath();
 
     public void CastSpell()
     {
@@ -72,8 +51,8 @@ public class Enemy_DeathBringer : Enemy
 
         float xOffset = 0;
 
-        if (player.rb.velocity.x != 0)
-            xOffset = player.facingDir * spellOffset.x;
+        if (player.rigidBody.velocity.x != 0)
+            xOffset = player.facingDirection * spellOffset.x;
 
         Vector3 spellPosition = new Vector3(player.transform.position.x + xOffset, player.transform.position.y + spellOffset.y - 1.5f);
 
@@ -83,22 +62,47 @@ public class Enemy_DeathBringer : Enemy
 
     public void FindPosition()
     {
-        float x = Random.Range(arena.bounds.min.x + 3, arena.bounds.max.x - 3);
-        float y = Random.Range(arena.bounds.min.y + 3, arena.bounds.max.y - 3);
+        Vector3 startPosition = transform.position;
 
-        transform.position = new Vector3(x, y);
-        transform.position = new Vector3(transform.position.x, transform.position.y - GroundBelow().distance + (cd.size.y / 2));
-
-        if (!GroundBelow() || SomethingIsAround())
+        for (int i = 0; i < 100; i++)
         {
-            //Debug.Log("Looking for new position");
-            FindPosition();
+            float x = Random.Range(arena.bounds.min.x + 3, arena.bounds.max.x - 3);
+            float y = Random.Range(arena.bounds.min.y + 3, arena.bounds.max.y - 3);
+
+            transform.position = new Vector3(x, y);
+            RaycastHit2D ground = GroundBelow();
+
+            if (!ground)
+                continue;
+
+            transform.position = new Vector3(x, y - ground.distance + (bodyCollider.size.y / 2));
+
+            if (HasRoomToStand() && !SomethingIsAround())
+                return;
         }
+
+        transform.position = startPosition;
     }
 
+    // Ground under both feet, otherwise the boss gets wedged at the end of a platform
+    private bool HasRoomToStand()
+    {
+        float halfWidth = bodyCollider.bounds.extents.x;
+        float halfHeight = bodyCollider.size.y / 2;
 
-    private RaycastHit2D GroundBelow() => Physics2D.Raycast(transform.position, Vector2.down, 100, whatIsGround);
-    private bool SomethingIsAround() => Physics2D.BoxCast(transform.position, surroundingCheckSize, 0, Vector2.zero, 0, whatIsGround);
+        foreach (float side in new[] { -halfWidth, halfWidth })
+        {
+            RaycastHit2D foot = Physics2D.Raycast(transform.position + new Vector3(side, 0), Vector2.down, halfHeight + .2f, groundLayer);
+
+            if (!foot || Mathf.Abs(foot.distance - halfHeight) > .2f)
+                return false;
+        }
+
+        return true;
+    }
+
+    private RaycastHit2D GroundBelow() => Physics2D.Raycast(transform.position, Vector2.down, 100, groundLayer);
+    private bool SomethingIsAround() => Physics2D.BoxCast(transform.position, surroundingCheckSize, 0, Vector2.zero, 0, groundLayer);
 
     protected override void OnDrawGizmos()
     {

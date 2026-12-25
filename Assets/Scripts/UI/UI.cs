@@ -11,11 +11,12 @@ public class UI : MonoBehaviour, ISaveManager
     [SerializeField] private GameObject restartButton;
     [Space]
 
-    [SerializeField] private GameObject charcaterUI;
+    [SerializeField] private GameObject characterUI;
     [SerializeField] private GameObject skillTreeUI;
     [SerializeField] private GameObject craftUI;
     [SerializeField] private GameObject optionsUI;
     [SerializeField] private GameObject inGameUI;
+    [SerializeField] private GameObject pauseUI;
 
 
     public UI_SkillToolTip skillToolTip;
@@ -38,6 +39,7 @@ public class UI : MonoBehaviour, ISaveManager
 
         itemToolTip.gameObject.SetActive(false);
         statToolTip.gameObject.SetActive(false);
+        skillToolTip.gameObject.SetActive(false);
 
         //gameObject.SetActive(false);
     }
@@ -45,24 +47,35 @@ public class UI : MonoBehaviour, ISaveManager
     // Update is called once per frame
     void Update()
     {
+        if (IsRunOver())
+            return;
 
-        if (Input.GetKeyDown(KeyCode.C))
-            SwitchWithKeyTo(charcaterUI);
+        if (GameInput.GetDown(GameAction.Pause))
+            TogglePause();
 
-        if (Input.GetKeyDown(KeyCode.B))
+        if (GameInput.GetDown(GameAction.Character))
+            SwitchWithKeyTo(characterUI);
+
+        if (GameInput.GetDown(GameAction.Crafting))
             SwitchWithKeyTo(craftUI);
 
 
-        if (Input.GetKeyDown(KeyCode.M))
+        if (GameInput.GetDown(GameAction.SkillTree))
             SwitchWithKeyTo(skillTreeUI);
 
-        if (Input.GetKeyDown(KeyCode.N))
+        if (GameInput.GetDown(GameAction.Options))
             SwitchWithKeyTo(optionsUI);
 
        
 
     }
 
+
+    // The win and defeat screens stay until the player picks a button
+    private bool IsRunOver() => PlayerManager.instance.player.stats.isDead || GameConditionManager.instance.stageCleared;
+
+    // Closes whatever screen is open, or pauses the game when none is
+    private void TogglePause() => SwitchTo(inGameUI.activeSelf ? pauseUI : inGameUI);
 
     public void SwitchTo(GameObject _menu)
     {
@@ -148,7 +161,7 @@ public class UI : MonoBehaviour, ISaveManager
         {
             foreach (UI_VolumeSlider item in volumeSettings)
             {
-                if (item.parametr == pair.Key)
+                if (item.parameter == pair.Key)
                     item.LoadSlider(pair.Value);
             }
         }
@@ -160,7 +173,7 @@ public class UI : MonoBehaviour, ISaveManager
 
         foreach (UI_VolumeSlider item in volumeSettings)
         {
-            _data.volumeSettings.Add(item.parametr, item.slider.value);
+            _data.volumeSettings.Add(item.parameter, item.slider.value);
         }
     }
 }

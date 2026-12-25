@@ -10,9 +10,8 @@ public class UI_StatToolTip : UI_ToolTip
     public void ShowStatToolTip( string _text)
     {
         description.text = _text;
-        AdjustPosition();
-
         gameObject.SetActive(true);
+        AdjustPosition();
     }
 
     public void HideStatToolTip()

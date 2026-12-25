@@ -7,7 +7,7 @@ public class PlayerState
     protected PlayerStateMachine stateMachine;
     protected Player player;
 
-    protected Rigidbody2D rb;
+    protected Rigidbody2D rigidBody;
 
     protected float xInput;
     protected float yInput;
@@ -25,8 +25,8 @@ public class PlayerState
 
     public virtual void Enter()
     {
-        player.anim.SetBool(animBoolName, true);
-        rb = player.rb;
+        player.animator.SetBool(animBoolName, true);
+        rigidBody = player.rigidBody;
         triggerCalled = false;
     }
 
@@ -34,15 +34,15 @@ public class PlayerState
     {
         stateTimer -= Time.deltaTime;
 
-        xInput = Input.GetAxisRaw("Horizontal");
-        yInput = Input.GetAxisRaw("Vertical");
-        player.anim.SetFloat("yVelocity", rb.velocity.y);
+        xInput = GameInput.Horizontal;
+        yInput = GameInput.Vertical;
+        player.animator.SetFloat("yVelocity", rigidBody.velocity.y);
 
     }
 
     public virtual void Exit()
     {
-        player.anim.SetBool(animBoolName, false);
+        player.animator.SetBool(animBoolName, false);
     }
 
     public virtual void AnimationFinishTrigger()

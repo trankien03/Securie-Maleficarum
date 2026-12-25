@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class ItemObject : MonoBehaviour
 {
-    [SerializeField] private Rigidbody2D rb;
+    [SerializeField] private Rigidbody2D rigidBody;
     [SerializeField] private ItemData itemData;
     private void SetupVisuals()
     {
@@ -19,7 +19,7 @@ public class ItemObject : MonoBehaviour
     public void SetupItem(ItemData _itemData, Vector2 _velocity)
     {
         itemData = _itemData;
-        rb.velocity = _velocity;
+        rigidBody.velocity = _velocity;
 
         SetupVisuals();
     }
@@ -28,7 +28,7 @@ public class ItemObject : MonoBehaviour
     {
         if (!Inventory.instance.CanAddItem() && itemData.itemType == ItemType.Equipment)
         {
-            rb.velocity = new Vector2(0, 7);
+            rigidBody.velocity = new Vector2(0, 7);
             PlayerManager.instance.player.fx.CreatePopUpText("Inventory is full");
             return;
         }

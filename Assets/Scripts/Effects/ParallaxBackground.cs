@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class ParallaxBackground : MonoBehaviour
 {
-    private GameObject cam;
+    private GameObject mainCamera;
 
     [SerializeField] private float parallaxEffect;
 
@@ -13,7 +13,7 @@ public class ParallaxBackground : MonoBehaviour
     [SerializeField] private float lerpSpeed = 10;
     void Start()
     {
-        cam = GameObject.Find("Main Camera");
+        mainCamera = GameObject.Find("Main Camera");
 
         length = GetComponent<SpriteRenderer>().bounds.size.x;
         xPosition = transform.position.x;
@@ -21,8 +21,8 @@ public class ParallaxBackground : MonoBehaviour
 
     void Update()
     {
-        float distanceMoved = cam.transform.position.x * (1 - parallaxEffect);
-        float distanceToMove = cam.transform.position.x * parallaxEffect;
+        float distanceMoved = mainCamera.transform.position.x * (1 - parallaxEffect);
+        float distanceToMove = mainCamera.transform.position.x * parallaxEffect;
 
         targetPosition = new Vector3(xPosition + distanceToMove, transform.position.y, transform.position.z);
         transform.position = Vector3.Lerp(transform.position, targetPosition, Time.deltaTime * lerpSpeed);

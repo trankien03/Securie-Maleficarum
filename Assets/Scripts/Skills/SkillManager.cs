@@ -2,11 +2,8 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class SkillManager : MonoBehaviour
+public class SkillManager : Singleton<SkillManager>
 {
-    public static SkillManager instance;
-
-
     public Dash_Skill dash { get; private set; }
     public Clone_Skill clone { get; private set; }
     public Sword_Skill sword { get; private set; }
@@ -14,14 +11,7 @@ public class SkillManager : MonoBehaviour
     public Crystal_Skill crystal { get; private set; }
     public Parry_Skill parry { get; private set; }
     public Dodge_Skill dodge { get; private set; }
-
-    private void Awake()
-    {
-        if (instance != null)
-            Destroy(instance.gameObject);
-        else
-            instance = this;
-    }
+    public BurningAxe_Skill burningAxe { get; private set; }
 
     private void Start()
     {
@@ -32,5 +22,6 @@ public class SkillManager : MonoBehaviour
         crystal = GetComponent<Crystal_Skill>();
         parry = GetComponent<Parry_Skill>();
         dodge = GetComponent<Dodge_Skill>();
+        burningAxe = GetComponent<BurningAxe_Skill>();
     }
 }

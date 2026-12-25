@@ -45,7 +45,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   stageID: 
-  numberOfStage: 5
-  highgestPointDictionary:
+  numberOfStages: 5
+  highestPointDictionary:
     keys: []
     values: []

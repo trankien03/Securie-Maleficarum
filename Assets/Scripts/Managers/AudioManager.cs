@@ -2,10 +2,8 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class AudioManager : MonoBehaviour
+public class AudioManager : Singleton<AudioManager>
 {
-    public static AudioManager instance;
-
     [SerializeField] private float sfxMinimumDistance;
     [SerializeField] private AudioSource[] sfx;
     [SerializeField] private AudioSource[] bgm;
@@ -15,12 +13,9 @@ public class AudioManager : MonoBehaviour
     private int bgmIndex;
 
     private bool canPlaySFX;
-    private void Awake()
+    protected override void Awake()
     {
-        if (instance != null)
-            Destroy(instance.gameObject);
-        else
-            instance = this;
+        base.Awake();
 
         Invoke("AllowSFX", 1f);
     }

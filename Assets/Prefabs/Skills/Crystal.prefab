@@ -119,7 +119,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f814bb798ff3ed541aee27032ced1b7b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  whatIsEnemy:
+  enemyLayer:
     serializedVersion: 2
     m_Bits: 128
 --- !u!58 &1338043624

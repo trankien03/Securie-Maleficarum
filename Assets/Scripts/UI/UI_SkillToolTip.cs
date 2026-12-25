@@ -5,30 +5,25 @@ using UnityEngine;
 
 public class UI_SkillToolTip : UI_ToolTip
 {
-    [SerializeField] private TextMeshProUGUI skillText;
+    [SerializeField] private TextMeshProUGUI skillDescription;
     [SerializeField] private TextMeshProUGUI skillName;
     [SerializeField] private TextMeshProUGUI skillCost;
-    [SerializeField] private float defaultNameFontSize;
     
-    public void ShowToolTip(string _skillDescprtion,string _skillName,int _price)
+    public void ShowToolTip(string _skillDescription,string _skillName,int _price)
     {
         if (Input.GetKey(KeyCode.LeftControl))
             return; // this hides tooltip if you hide left control
 
         skillName.text = _skillName;
-        skillText.text = _skillDescprtion;
-        skillCost.text = "Cost: " + _price;
-
-        AdjustPosition();
-
-        AdjustFontSize(skillName);
+        skillDescription.text = _skillDescription;
+        skillCost.text = _price > 0 ? _price + " gold" : "Free";
 
         gameObject.SetActive(true);
+        AdjustPosition();
     }
 
     public void HideToolTip()
     {
-        skillName.fontSize = defaultNameFontSize;
         gameObject.SetActive(false);
     }
  

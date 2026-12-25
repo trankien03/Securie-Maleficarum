@@ -8,12 +8,12 @@ public class ShockStrike_Controller : MonoBehaviour
     [SerializeField] private float speed;
     private int damage;
 
-    private Animator anim;
+    private Animator animator;
     private bool triggered;
 
     void Start()
     {
-        anim = GetComponentInChildren<Animator>();    
+        animator = GetComponentInChildren<Animator>();    
     }
 
 
@@ -39,8 +39,8 @@ public class ShockStrike_Controller : MonoBehaviour
 
         if (Vector2.Distance(transform.position, targetStats.transform.position) < .1f)
         {
-            anim.transform.localPosition = new Vector3(0, .5f);
-            anim.transform.localRotation = Quaternion.identity;
+            animator.transform.localPosition = new Vector3(0, .5f);
+            animator.transform.localRotation = Quaternion.identity;
 
             transform.localRotation = Quaternion.identity;
             transform.localScale = new Vector3(3, 3);
@@ -49,7 +49,7 @@ public class ShockStrike_Controller : MonoBehaviour
 
             Invoke("DamageAndSelfDestroy", .2f);
             triggered = true;
-            anim.SetTrigger("Hit");
+            animator.SetTrigger("Hit");
         }
     }
 

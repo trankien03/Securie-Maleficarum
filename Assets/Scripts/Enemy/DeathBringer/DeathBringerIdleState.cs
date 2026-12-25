@@ -35,9 +35,6 @@ public class DeathBringerIdleState : EnemyState
             enemy.bossFightBegun = true;
 
 
-        if (Input.GetKeyDown(KeyCode.V))
-            stateMachine.ChangeState(enemy.teleportState);
-
         if (stateTimer < 0 && enemy.bossFightBegun)
             stateMachine.ChangeState(enemy.battleState);
 

@@ -3,10 +3,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class GameManager : MonoBehaviour, ISaveManager
+public class GameManager : Singleton<GameManager>, ISaveManager
 {
-
-    public static GameManager instance;
 
     private Transform player;
 
@@ -20,15 +18,6 @@ public class GameManager : MonoBehaviour, ISaveManager
     public int lostCurrencyAmount;
     [SerializeField] private float lostCurrencyX;
     [SerializeField] private float lostCurrencyY;
-    private bool pasuedGame;
-
-    private void Awake()
-    {
-        if (instance != null)
-            Destroy(instance.gameObject);
-        else
-            instance = this;
-    }
 
     private void Start()
     {
@@ -38,24 +27,10 @@ public class GameManager : MonoBehaviour, ISaveManager
     }
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Z))
+        if (GameInput.GetDown(GameAction.Restart))
             RestartScene();
-
-        if (Input.GetKeyDown(KeyCode.Escape))
-        {
-            if (!pasuedGame)
-            {
-                pasuedGame = true;
-                GameManager.instance.PauseGame(pasuedGame);
-            }
-            else
-            {
-                pasuedGame = false;
-                GameManager.instance.PauseGame(pasuedGame);
-            }
-
-        }
     }
+
     public void RestartScene()
     {   
         SaveManager.instance.SaveGame();
@@ -68,7 +43,13 @@ public class GameManager : MonoBehaviour, ISaveManager
     {
         SaveManager.instance.SaveGame();
         Time.timeScale = 1f;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
+
+        int nextStage = SceneManager.GetActiveScene().buildIndex + 1;
+
+        if (nextStage < SceneManager.sceneCountInBuildSettings)
+            SceneManager.LoadScene(nextStage);
+        else
+            SceneManager.LoadScene(0); // last stage finished, back to the main menu
 
     }
 

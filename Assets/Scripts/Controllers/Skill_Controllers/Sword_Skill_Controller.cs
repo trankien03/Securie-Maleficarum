@@ -4,9 +4,9 @@ using UnityEngine;
 
 public class Sword_Skill_Controller : MonoBehaviour
 {
-    private Animator anim;
-    private Rigidbody2D rb;
-    private CircleCollider2D cd;
+    private Animator animator;
+    private Rigidbody2D rigidBody;
+    private CircleCollider2D bodyCollider;
     private Player player;
 
     private bool canRotate = true;
@@ -40,32 +40,32 @@ public class Sword_Skill_Controller : MonoBehaviour
 
     private void Awake()
     {
-        anim = GetComponentInChildren<Animator>();
-        rb = GetComponent<Rigidbody2D>();
-        cd = GetComponent<CircleCollider2D>();
+        animator = GetComponentInChildren<Animator>();
+        rigidBody = GetComponent<Rigidbody2D>();
+        bodyCollider = GetComponent<CircleCollider2D>();
     }
 
-    private void DestroyMe()
+    private void SelfDestroy()
     {
         Destroy(gameObject);
     }
 
-    public void SetupSword(Vector2 _dir, float _gravityScale, Player _player, float _freezeTimeDuration, float _returnSpeed)
+    public void SetupSword(Vector2 _direction, float _gravityScale, Player _player, float _freezeTimeDuration, float _returnSpeed)
     {
         player = _player;
         freezeTimeDuration = _freezeTimeDuration;
         returnSpeed = _returnSpeed;
 
-        rb.velocity = _dir;
-        rb.gravityScale = _gravityScale;
+        rigidBody.velocity = _direction;
+        rigidBody.gravityScale = _gravityScale;
 
         if (pierceAmount <= 0)
-            anim.SetBool("Rotation", true);
+            animator.SetBool("Rotation", true);
 
 
-        spinDirection = Mathf.Clamp(rb.velocity.x, -1, 1);
+        spinDirection = Mathf.Clamp(rigidBody.velocity.x, -1, 1);
 
-        Invoke("DestroyMe", 7);
+        Invoke("SelfDestroy", 7);
     }
 
     public void SetupBounce(bool _isBouncing, int _amountOfBounces, float _bounceSpeed)
@@ -93,8 +93,8 @@ public class Sword_Skill_Controller : MonoBehaviour
 
     public void ReturnSword()
     {
-        rb.constraints = RigidbodyConstraints2D.FreezeAll;
-        //rb.isKinematic = false;
+        rigidBody.constraints = RigidbodyConstraints2D.FreezeAll;
+        //rigidBody.isKinematic = false;
         transform.parent = null;
         isReturning = true;
 
@@ -105,7 +105,7 @@ public class Sword_Skill_Controller : MonoBehaviour
     private void Update()
     {
         if (canRotate)
-            transform.right = rb.velocity;
+            transform.right = rigidBody.velocity;
 
 
         if (isReturning)
@@ -163,7 +163,7 @@ public class Sword_Skill_Controller : MonoBehaviour
     private void StopWhenSpinning()
     {
         wasStopped = true;
-        rb.constraints = RigidbodyConstraints2D.FreezePosition;
+        rigidBody.constraints = RigidbodyConstraints2D.FreezePosition;
         spinTimer = spinDuration;
     }
 
@@ -227,10 +227,10 @@ public class Sword_Skill_Controller : MonoBehaviour
             
 
 
-        ItemData_Equipment equipedAmulet = Inventory.instance.GetEquipment(EquipmentType.Amulet);
+        ItemData_Equipment equippedAmulet = Inventory.instance.GetEquipment(EquipmentType.Amulet);
 
-        if (equipedAmulet != null)
-            equipedAmulet.Effect(enemy.transform);
+        if (equippedAmulet != null)
+            equippedAmulet.Effect(enemy.transform);
     }
 
     private void SetupTargetsForBounce(Collider2D collision)
@@ -272,17 +272,17 @@ public class Sword_Skill_Controller : MonoBehaviour
         }
 
         canRotate = false;
-        cd.enabled = false;
+        bodyCollider.enabled = false;
 
-        rb.isKinematic = true;
-        rb.constraints = RigidbodyConstraints2D.FreezeAll;
+        rigidBody.isKinematic = true;
+        rigidBody.constraints = RigidbodyConstraints2D.FreezeAll;
         GetComponentInChildren<ParticleSystem>().Play();
 
         if (isBouncing && enemyTarget.Count > 0)
             return;
 
 
-        anim.SetBool("Rotation", false);
+        animator.SetBool("Rotation", false);
         transform.parent = collision.transform;
     }
 }

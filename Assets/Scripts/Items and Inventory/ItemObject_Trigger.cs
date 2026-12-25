@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class ItemObject_Trigger : MonoBehaviour
 {
-    private ItemObject myItemObject => GetComponentInParent<ItemObject>();
+    private ItemObject itemObject => GetComponentInParent<ItemObject>();
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
@@ -14,7 +14,7 @@ public class ItemObject_Trigger : MonoBehaviour
                 return;
 
             Debug.Log("Picked up item ");
-            myItemObject.PickupItem();
+            itemObject.PickupItem();
         }
     }
 }

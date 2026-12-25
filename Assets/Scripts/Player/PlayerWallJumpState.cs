@@ -12,8 +12,9 @@ public class PlayerWallJumpState : PlayerState
     {
         base.Enter();
 
+        player.UseUpJump();
         stateTimer = 1f;
-        player.SetVelocity(5 * -player.facingDir, player.jumpForce);
+        player.SetVelocity(5 * -player.facingDirection, player.jumpForce);
     }
 
     public override void Exit()

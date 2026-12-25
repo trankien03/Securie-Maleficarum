@@ -12,10 +12,10 @@ public class Inventory : MonoBehaviour , ISaveManager
     public Dictionary<ItemData_Equipment, InventoryItem> equipmentDictionary;
 
     public List<InventoryItem> inventory;
-    public Dictionary<ItemData, InventoryItem> inventoryDictianory;
+    public Dictionary<ItemData, InventoryItem> inventoryDictionary;
 
     public List<InventoryItem> stash;
-    public Dictionary<ItemData, InventoryItem> stashDictianory;
+    public Dictionary<ItemData, InventoryItem> stashDictionary;
 
 
 
@@ -23,13 +23,13 @@ public class Inventory : MonoBehaviour , ISaveManager
 
     [SerializeField] private Transform inventorySlotParent;
     [SerializeField] private Transform stashSlotParent;
-    [SerializeField] private Transform equpmentSlotParent;
+    [SerializeField] private Transform equipmentSlotParent;
     [SerializeField] private Transform statSlotParent;
 
-    private UI_ItemSlot[] inventoryItemSlot;
-    private UI_ItemSlot[] stashItemSlot;
-    private UI_EquipmentSlot[] equipmentSlot;
-    private UI_StatSlot[] statSlot;
+    private UI_ItemSlot[] inventorySlots;
+    private UI_ItemSlot[] stashSlots;
+    private UI_EquipmentSlot[] equipmentSlots;
+    private UI_StatSlot[] statSlots;
 
     [Header("Items cooldown")]
     private float lastTimeUsedFlask;
@@ -39,7 +39,7 @@ public class Inventory : MonoBehaviour , ISaveManager
     private float armorCooldown;
 
     [Header("Data base")]
-    public List<ItemData> itemDataBase;
+    public List<ItemData> itemDatabase;
     public List<InventoryItem> loadedItems;
     public List<ItemData_Equipment> loadedEquipment;
     private void Awake()
@@ -53,19 +53,19 @@ public class Inventory : MonoBehaviour , ISaveManager
     private void Start()
     {
         inventory = new List<InventoryItem>();
-        inventoryDictianory = new Dictionary<ItemData, InventoryItem>();
+        inventoryDictionary = new Dictionary<ItemData, InventoryItem>();
 
         stash = new List<InventoryItem>();
-        stashDictianory = new Dictionary<ItemData, InventoryItem>();
+        stashDictionary = new Dictionary<ItemData, InventoryItem>();
 
         equipment = new List<InventoryItem>();
         equipmentDictionary = new Dictionary<ItemData_Equipment, InventoryItem>();
 
 
-        inventoryItemSlot = inventorySlotParent.GetComponentsInChildren<UI_ItemSlot>();
-        stashItemSlot = stashSlotParent.GetComponentsInChildren<UI_ItemSlot>();
-        equipmentSlot = equpmentSlotParent.GetComponentsInChildren<UI_EquipmentSlot>();
-        statSlot = statSlotParent.GetComponentsInChildren<UI_StatSlot>();
+        inventorySlots = inventorySlotParent.GetComponentsInChildren<UI_ItemSlot>();
+        stashSlots = stashSlotParent.GetComponentsInChildren<UI_ItemSlot>();
+        equipmentSlots = equipmentSlotParent.GetComponentsInChildren<UI_EquipmentSlot>();
+        statSlots = statSlotParent.GetComponentsInChildren<UI_StatSlot>();
 
         AddStartingItems();
     }
@@ -139,34 +139,34 @@ public class Inventory : MonoBehaviour , ISaveManager
 
     private void UpdateSlotUI()
     {
-        for (int i = 0; i < equipmentSlot.Length; i++)
+        for (int i = 0; i < equipmentSlots.Length; i++)
         {
             foreach (KeyValuePair<ItemData_Equipment, InventoryItem> item in equipmentDictionary)
             {
-                if (item.Key.equipmentType == equipmentSlot[i].slotType)
-                    equipmentSlot[i].UpdateSlot(item.Value);
+                if (item.Key.equipmentType == equipmentSlots[i].slotType)
+                    equipmentSlots[i].UpdateSlot(item.Value);
             }
         }
 
-        for (int i = 0; i < inventoryItemSlot.Length; i++)
+        for (int i = 0; i < inventorySlots.Length; i++)
         {
-            inventoryItemSlot[i].CleanUpSlot();
+            inventorySlots[i].CleanUpSlot();
         }
 
-        for (int i = 0; i < stashItemSlot.Length; i++)
+        for (int i = 0; i < stashSlots.Length; i++)
         {
-            stashItemSlot[i].CleanUpSlot();
+            stashSlots[i].CleanUpSlot();
         }
 
 
         for (int i = 0; i < inventory.Count; i++)
         {
-            inventoryItemSlot[i].UpdateSlot(inventory[i]);
+            inventorySlots[i].UpdateSlot(inventory[i]);
         }
 
         for (int i = 0; i < stash.Count; i++)
         {
-            stashItemSlot[i].UpdateSlot(stash[i]);
+            stashSlots[i].UpdateSlot(stash[i]);
         }
 
         UpdateStatsUI();
@@ -174,9 +174,9 @@ public class Inventory : MonoBehaviour , ISaveManager
 
     public void UpdateStatsUI()
     {
-        for (int i = 0; i < statSlot.Length; i++) // update info of stats in character UI
+        for (int i = 0; i < statSlots.Length; i++) // update info of stats in character UI
         {
-            statSlot[i].UpdateStatValueUI();
+            statSlots[i].UpdateStatValueUI();
         }
     }
 
@@ -194,7 +194,7 @@ public class Inventory : MonoBehaviour , ISaveManager
 
     private void AddToStash(ItemData _item)
     {
-        if (stashDictianory.TryGetValue(_item, out InventoryItem value))
+        if (stashDictionary.TryGetValue(_item, out InventoryItem value))
         {
             value.AddStack();
         }
@@ -202,13 +202,13 @@ public class Inventory : MonoBehaviour , ISaveManager
         {
             InventoryItem newItem = new InventoryItem(_item);
             stash.Add(newItem);
-            stashDictianory.Add(_item, newItem);
+            stashDictionary.Add(_item, newItem);
         }
     }
 
     private void AddToInventory(ItemData _item)
     {
-        if (inventoryDictianory.TryGetValue(_item, out InventoryItem value))
+        if (inventoryDictionary.TryGetValue(_item, out InventoryItem value))
         {
             value.AddStack();
         }
@@ -216,30 +216,30 @@ public class Inventory : MonoBehaviour , ISaveManager
         {
             InventoryItem newItem = new InventoryItem(_item);
             inventory.Add(newItem);
-            inventoryDictianory.Add(_item, newItem);
+            inventoryDictionary.Add(_item, newItem);
         }
     }
 
     public void RemoveItem(ItemData _item)
     {
-        if (inventoryDictianory.TryGetValue(_item, out InventoryItem value))
+        if (inventoryDictionary.TryGetValue(_item, out InventoryItem value))
         {
             if (value.stackSize <= 1)
             {
                 inventory.Remove(value);
-                inventoryDictianory.Remove(_item);
+                inventoryDictionary.Remove(_item);
             }
             else
                 value.RemoveStack();
         }
 
 
-        if (stashDictianory.TryGetValue(_item, out InventoryItem stashValue))
+        if (stashDictionary.TryGetValue(_item, out InventoryItem stashValue))
         {
             if (stashValue.stackSize <= 1)
             {
                 stash.Remove(stashValue);
-                stashDictianory.Remove(_item);
+                stashDictionary.Remove(_item);
             }
             else
                 stashValue.RemoveStack();
@@ -250,7 +250,7 @@ public class Inventory : MonoBehaviour , ISaveManager
 
     public bool CanAddItem()
     {
-        if (inventory.Count >= inventoryItemSlot.Length)
+        if (inventory.Count >= inventorySlots.Length)
         {
             return false;
         }
@@ -260,22 +260,21 @@ public class Inventory : MonoBehaviour , ISaveManager
 
     public bool CanCraft(ItemData_Equipment _itemToCraft, List<InventoryItem> _requiredMaterials)
     {
-        List<InventoryItem> materialsToRemove = new List<InventoryItem>();
+        if (!CanAddItem())
+        {
+            Debug.Log("Inventory is full");
+            return false;
+        }
 
         for (int i = 0; i < _requiredMaterials.Count; i++)
         {
-            if (stashDictianory.TryGetValue(_requiredMaterials[i].data, out InventoryItem stashValue))
+            if (stashDictionary.TryGetValue(_requiredMaterials[i].data, out InventoryItem stashValue))
             {
                 if (stashValue.stackSize < _requiredMaterials[i].stackSize)
                 {
                     Debug.Log("Not enough materials");
                     return false;
                 }
-                else
-                {
-                    materialsToRemove.Add(stashValue);
-                }
-
             }
             else
             {
@@ -285,9 +284,12 @@ public class Inventory : MonoBehaviour , ISaveManager
         }
 
 
-        for (int i = 0; i < materialsToRemove.Count; i++)
+        for (int i = 0; i < _requiredMaterials.Count; i++)
         {
-            RemoveItem(materialsToRemove[i].data);
+            for (int j = 0; j < _requiredMaterials[i].stackSize; j++)
+            {
+                RemoveItem(_requiredMaterials[i].data);
+            }
         }
 
         AddItem(_itemToCraft);
@@ -302,15 +304,15 @@ public class Inventory : MonoBehaviour , ISaveManager
 
     public ItemData_Equipment GetEquipment(EquipmentType _type)
     {
-        ItemData_Equipment equipedItem = null;
+        ItemData_Equipment equippedItem = null;
 
         foreach (KeyValuePair<ItemData_Equipment, InventoryItem> item in equipmentDictionary)
         {
             if (item.Key.equipmentType == _type)
-                equipedItem = item.Key;
+                equippedItem = item.Key;
         }
 
-        return equipedItem;
+        return equippedItem;
     }
 
     public void UseFlask()
@@ -349,9 +351,13 @@ public class Inventory : MonoBehaviour , ISaveManager
 
     public void LoadData(GameData _data)
     {
+        // The save is loaded twice when a stage starts (SaveManager and Player), so start clean each time
+        loadedItems.Clear();
+        loadedEquipment.Clear();
+
         foreach (KeyValuePair<string, int> pair in _data.inventory)
         {
-            foreach (var item in itemDataBase)
+            foreach (var item in itemDatabase)
             {
                 if (item != null && item.itemId == pair.Key)
                 {
@@ -365,7 +371,7 @@ public class Inventory : MonoBehaviour , ISaveManager
 
         foreach (string loadedItemId in _data.equipmentId)
         {
-            foreach (var item in itemDataBase)
+            foreach (var item in itemDatabase)
             {
                 if (item != null && loadedItemId == item.itemId)
                 {
@@ -381,12 +387,12 @@ public class Inventory : MonoBehaviour , ISaveManager
         _data.inventory.Clear();
         _data.equipmentId.Clear();
 
-        foreach (KeyValuePair<ItemData, InventoryItem> pair in inventoryDictianory)
+        foreach (KeyValuePair<ItemData, InventoryItem> pair in inventoryDictionary)
         {
             _data.inventory.Add(pair.Key.itemId, pair.Value.stackSize);
         }
 
-        foreach (KeyValuePair<ItemData, InventoryItem> pair in stashDictianory)
+        foreach (KeyValuePair<ItemData, InventoryItem> pair in stashDictionary)
         {
             _data.inventory.Add(pair.Key.itemId, pair.Value.stackSize);
         }
@@ -401,21 +407,21 @@ public class Inventory : MonoBehaviour , ISaveManager
 
 #if UNITY_EDITOR
     [ContextMenu("Fill up item data base")]
-    private void FillUpItemDataBase() => itemDataBase = new List<ItemData>(GetItemDataBase());
+    private void FillItemDatabase() => itemDatabase = new List<ItemData>(GetItemDatabase());
 
-    private List<ItemData> GetItemDataBase()
+    private List<ItemData> GetItemDatabase()
     {
-        List<ItemData> itemDataBase = new List<ItemData>();
+        List<ItemData> itemDatabase = new List<ItemData>();
         string[] assetNames = AssetDatabase.FindAssets("", new[] { "Assets/Data/Items" }); 
 
         foreach (string SOName in assetNames)
         {
-            var SOpath = AssetDatabase.GUIDToAssetPath(SOName);
-            var itemData = AssetDatabase.LoadAssetAtPath<ItemData>(SOpath);
-            itemDataBase.Add(itemData);
+            var itemDataPath = AssetDatabase.GUIDToAssetPath(SOName);
+            var itemData = AssetDatabase.LoadAssetAtPath<ItemData>(itemDataPath);
+            itemDatabase.Add(itemData);
         }
 
-        return itemDataBase;
+        return itemDatabase;
     }
 #endif
     

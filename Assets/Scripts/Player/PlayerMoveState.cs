@@ -26,7 +26,10 @@ public class PlayerMoveState : PlayerGroundedState
     {
         base.Update();
 
-        player.SetVelocity(xInput * player.moveSpeed, rb.velocity.y);
+        if (stateMachine.currentState != this)
+            return;
+
+        player.SetGroundVelocity(xInput * player.moveSpeed);
 
 
         if (xInput == 0 || player.IsWallDetected())

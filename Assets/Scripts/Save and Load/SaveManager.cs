@@ -4,10 +4,8 @@ using UnityEngine;
 using System.Linq;
 using UnityEngine.SceneManagement;
 
-public class SaveManager : MonoBehaviour 
+public class SaveManager : Singleton<SaveManager>
 {
-    public static SaveManager instance;
-
     [SerializeField] private string fileName;
     [SerializeField] private bool encryptData;
     private GameData gameData;
@@ -24,33 +22,13 @@ public class SaveManager : MonoBehaviour
 
     }
 
-    private void Awake()
-    {
-        if (instance != null)
-            Destroy(instance.gameObject);
-        else
-            instance = this;
-    }
 
+    private void Start() => FindAndLoad();
 
-    private void Start()
-    {
-        dataHandler = new FileDataHandler(Application.persistentDataPath, fileName,encryptData);
-        saveManagers = FindAllSaveManagers();
-
-        //Invoke("LoadGame", .05f);
-        
-        LoadGame();
-        
-        
-    }
-
-    public void findAndLoad()
+    public void FindAndLoad()
     {
         dataHandler = new FileDataHandler(Application.persistentDataPath, fileName, encryptData);
         saveManagers = FindAllSaveManagers();
-
-        //Invoke("LoadGame", .05f);
 
         LoadGame();
     }

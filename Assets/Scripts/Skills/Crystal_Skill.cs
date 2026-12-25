@@ -10,42 +10,42 @@ public class Crystal_Skill : Skill
     private GameObject currentCrystal;
 
     [Header("Crystal mirage")]
-    [SerializeField] private UI_SkillTreeSlot unlockCloneInstaedButton;
+    [SerializeField] private UI_SkillTreeSlot cloneInsteadUnlockButton;
     [SerializeField] private bool cloneInsteadOfCrystal;
 
     [Header("Crystal simple")]
-    [SerializeField] private UI_SkillTreeSlot unlockCrystalButton;
+    [SerializeField] private UI_SkillTreeSlot crystalUnlockButton;
     public bool crystalUnlocked { get; private set; }
 
     [Header("Explosive crystal")]
-    [SerializeField] private UI_SkillTreeSlot unlockExplosiveButton;
-    [SerializeField] private float explisoveCooldown;
+    [SerializeField] private UI_SkillTreeSlot explosiveUnlockButton;
+    [SerializeField] private float explosiveCooldown;
     [SerializeField] private bool canExplode;
 
 
     [Header("Moving crystal")]
-    [SerializeField] private UI_SkillTreeSlot unlockMovingCrystalButton;
+    [SerializeField] private UI_SkillTreeSlot movingCrystalUnlockButton;
     [SerializeField] private bool canMoveToEnemy;
     [SerializeField] private float moveSpeed;
 
 
     [Header("Multi stacking crystal")]
-    [SerializeField] private UI_SkillTreeSlot unlockMultiStackButton;
+    [SerializeField] private UI_SkillTreeSlot multiStackUnlockButton;
     [SerializeField] private bool canUseMultiStacks;
     [SerializeField] private int amountOfStacks;
     [SerializeField] private float multiStackCooldown;
-    [SerializeField] private float useTimeWondow;
-    [SerializeField] private List<GameObject> crystalLeft = new List<GameObject>();
+    [SerializeField] private float useTimeWindow;
+    [SerializeField] private List<GameObject> crystalsLeft = new List<GameObject>();
 
     protected override void Start()
     {
         base.Start();
 
-        unlockCrystalButton.GetComponent<Button>().onClick.AddListener(UnlockCrystal);
-        unlockCloneInstaedButton.GetComponent<Button>().onClick.AddListener(UnlockCrystalMirage);
-        unlockExplosiveButton.GetComponent<Button>().onClick.AddListener(UnlockExplosiveCrystal);
-        unlockMovingCrystalButton.GetComponent<Button>().onClick.AddListener(UnlockMovingCrystal);
-        unlockMultiStackButton.GetComponent<Button>().onClick.AddListener(UnlockMultiStack);
+        crystalUnlockButton.GetComponent<Button>().onClick.AddListener(UnlockCrystal);
+        cloneInsteadUnlockButton.GetComponent<Button>().onClick.AddListener(UnlockCrystalMirage);
+        explosiveUnlockButton.GetComponent<Button>().onClick.AddListener(UnlockExplosiveCrystal);
+        movingCrystalUnlockButton.GetComponent<Button>().onClick.AddListener(UnlockMovingCrystal);
+        multiStackUnlockButton.GetComponent<Button>().onClick.AddListener(UnlockMultiStack);
 
     }
 
@@ -65,34 +65,34 @@ public class Crystal_Skill : Skill
     }
     private void UnlockCrystal()
     {
-        if (unlockCrystalButton.unlocked)
+        if (crystalUnlockButton.unlocked)
             crystalUnlocked = true;
     }
 
     private void UnlockCrystalMirage()
     {
-        if (unlockCloneInstaedButton.unlocked)
+        if (cloneInsteadUnlockButton.unlocked)
             cloneInsteadOfCrystal = true;
     }
 
     private void UnlockExplosiveCrystal()
     {
-        if (unlockExplosiveButton.unlocked)
+        if (explosiveUnlockButton.unlocked)
         {
             canExplode = true;
-            cooldown = explisoveCooldown;
+            cooldown = explosiveCooldown;
         }
     }
 
     private void UnlockMovingCrystal()
     {
-        if (unlockMovingCrystalButton.unlocked)
+        if (movingCrystalUnlockButton.unlocked)
             canMoveToEnemy = true;
     }
 
     private void UnlockMultiStack()
     {
-        if (unlockMovingCrystalButton.unlocked)
+        if (multiStackUnlockButton.unlocked)
             canUseMultiStacks = true;
     }
 
@@ -134,9 +134,9 @@ public class Crystal_Skill : Skill
     public void CreateCrystal()
     {
         currentCrystal = Instantiate(crystalPrefab, player.transform.position, Quaternion.identity);
-        Crystal_Skill_Controller currentCystalScript = currentCrystal.GetComponent<Crystal_Skill_Controller>();
+        Crystal_Skill_Controller currentCrystalScript = currentCrystal.GetComponent<Crystal_Skill_Controller>();
 
-        currentCystalScript.SetupCrystal(crystalDuration, canExplode, canMoveToEnemy, moveSpeed, FindClosestEnemy(currentCrystal.transform),player);
+        currentCrystalScript.SetupCrystal(crystalDuration, canExplode, canMoveToEnemy, moveSpeed, FindClosestEnemy(currentCrystal.transform),player);
     }
 
     public void CurrentCrystalChooseRandomTarget() => currentCrystal.GetComponent<Crystal_Skill_Controller>().ChooseRandomEnemy();
@@ -144,24 +144,24 @@ public class Crystal_Skill : Skill
     {
         if (canUseMultiStacks)
         {
-            if (crystalLeft.Count > 0)
+            if (crystalsLeft.Count > 0)
             {
-                if (crystalLeft.Count == amountOfStacks)
-                    Invoke("ResetAbility", useTimeWondow);
+                if (crystalsLeft.Count == amountOfStacks)
+                    Invoke("ResetAbility", useTimeWindow);
 
                 cooldown = 0;
-                GameObject crystalToSpawn = crystalLeft[crystalLeft.Count - 1];
+                GameObject crystalToSpawn = crystalsLeft[crystalsLeft.Count - 1];
                 GameObject newCrystal = Instantiate(crystalToSpawn, player.transform.position, Quaternion.identity);
 
-                crystalLeft.Remove(crystalToSpawn);
+                crystalsLeft.Remove(crystalToSpawn);
 
                 newCrystal.GetComponent<Crystal_Skill_Controller>().
                     SetupCrystal(crystalDuration, canExplode, canMoveToEnemy, moveSpeed, FindClosestEnemy(newCrystal.transform),player);
 
-                if (crystalLeft.Count <= 0)
+                if (crystalsLeft.Count <= 0)
                 {
                     cooldown = multiStackCooldown;
-                    RefilCrystal();
+                    RefillCrystals();
                 }
 
 
@@ -174,12 +174,12 @@ public class Crystal_Skill : Skill
         return false;
     }
 
-    private void RefilCrystal()
+    private void RefillCrystals()
     {
-        int amountToAdd = amountOfStacks - crystalLeft.Count;
+        int amountToAdd = amountOfStacks - crystalsLeft.Count;
         for (int i = 0; i < amountToAdd; i++)
         {
-            crystalLeft.Add(crystalPrefab);
+            crystalsLeft.Add(crystalPrefab);
         }
     }
 
@@ -190,6 +190,6 @@ public class Crystal_Skill : Skill
 
         cooldownTimer = multiStackCooldown;
         
-        RefilCrystal();
+        RefillCrystals();
     }
 }

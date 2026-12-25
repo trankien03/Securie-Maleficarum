@@ -41,7 +41,7 @@ public class ItemData_Equipment : ItemData
     [Header("Magic stats")]
     public int fireDamage;
     public int iceDamage;
-    public int lightingDamage;
+    public int lightningDamage;
 
 
     [Header("Craft requirements")]
@@ -78,7 +78,7 @@ public class ItemData_Equipment : ItemData
 
         playerStats.fireDamage.AddModifier(fireDamage);
         playerStats.iceDamage.AddModifier(iceDamage);
-        playerStats.lightingDamage.AddModifier(lightingDamage);
+        playerStats.lightningDamage.AddModifier(lightningDamage);
     }
 
     public void RemoveModifiers() 
@@ -104,12 +104,12 @@ public class ItemData_Equipment : ItemData
 
         playerStats.fireDamage.RemoveModifier(fireDamage);
         playerStats.iceDamage.RemoveModifier(iceDamage);
-        playerStats.lightingDamage.RemoveModifier(lightingDamage);
+        playerStats.lightningDamage.RemoveModifier(lightningDamage);
     }
 
     public override string GetDescription()
     {
-        sb.Length = 0;
+        descriptionBuilder.Length = 0;
         descriptionLength = 0;
 
         AddItemDescription(strength, "Strength");
@@ -118,17 +118,17 @@ public class ItemData_Equipment : ItemData
         AddItemDescription(vitality, "Vitality");
 
         AddItemDescription(damage, "Damage");
-        AddItemDescription(critChance, "Crit.Chance");
-        AddItemDescription(critPower, "Crit.Power");
+        AddItemDescription(critChance, "Crit. chance");
+        AddItemDescription(critPower, "Crit. power");
 
         AddItemDescription(health, "Health");
         AddItemDescription(evasion, "Evasion");
         AddItemDescription(armor, "Armor");
-        AddItemDescription(magicResistance, "Magic Resist.");
+        AddItemDescription(magicResistance, "Magic resist.");
 
         AddItemDescription(fireDamage, "Fire damage");
         AddItemDescription(iceDamage, "Ice damage");
-        AddItemDescription(lightingDamage, "Lighting dmg. ");
+        AddItemDescription(lightningDamage, "Lighting dmg. ");
 
 
 
@@ -136,10 +136,10 @@ public class ItemData_Equipment : ItemData
 
         for (int i = 0; i < itemEffects.Length; i++)
         {
-            if (itemEffects[i].effectDescription.Length > 0)
+            if (!string.IsNullOrEmpty(itemEffects[i].effectDescription))
             {
-                sb.AppendLine();
-                sb.AppendLine("Unique: " + itemEffects[i].effectDescription);
+                descriptionBuilder.AppendLine();
+                descriptionBuilder.AppendLine("Unique: " + itemEffects[i].effectDescription);
                 descriptionLength++;
             }
         }
@@ -149,14 +149,14 @@ public class ItemData_Equipment : ItemData
         {
             for (int i = 0; i < 5 - descriptionLength; i++)
             {
-                sb.AppendLine();
-                sb.Append("");
+                descriptionBuilder.AppendLine();
+                descriptionBuilder.Append("");
             }
         }
 
 
         
-        return sb.ToString();
+        return descriptionBuilder.ToString();
     }
 
 
@@ -165,11 +165,11 @@ public class ItemData_Equipment : ItemData
     {
         if (_value != 0)
         {
-            if (sb.Length > 0)
-                sb.AppendLine();
+            if (descriptionBuilder.Length > 0)
+                descriptionBuilder.AppendLine();
 
             if (_value > 0)
-                sb.Append("+ " + _value + " " + _name);
+                descriptionBuilder.Append("+ " + _value + " " + _name);
 
             descriptionLength++;
         }       

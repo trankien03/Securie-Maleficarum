@@ -50,11 +50,11 @@ public class Sword_Skill : Skill
 
 
 
-    private Vector2 finalDir;
+    private Vector2 launchVelocity;
 
     [Header("Aim dots")]
     [SerializeField] private int numberOfDots;
-    [SerializeField] private float spaceBeetwenDots;
+    [SerializeField] private float spaceBetweenDots;
     [SerializeField] private GameObject dotPrefab;
     [SerializeField] private Transform dotsParent;
 
@@ -64,8 +64,8 @@ public class Sword_Skill : Skill
     {
         base.Start();
 
-        GenereateDots();
-        SetupGraivty();
+        GenerateDots();
+        SetupGravity();
 
 
 
@@ -74,11 +74,11 @@ public class Sword_Skill : Skill
         pierceUnlockButton.GetComponent<Button>().onClick.AddListener(UnlockPierceSword);
         spinUnlockButton.GetComponent<Button>().onClick.AddListener(UnlockSpinSword);
         timeStopUnlockButton.GetComponent<Button>().onClick.AddListener(UnlockTimeStop);
-        vulnerableUnlockButton.GetComponent<Button>().onClick.AddListener(UnlockVulnurable);
+        vulnerableUnlockButton.GetComponent<Button>().onClick.AddListener(UnlockVulnerable);
 
     }
 
-    private void SetupGraivty()
+    private void SetupGravity()
     {
         if (swordType == SwordType.Bounce)
             swordGravity = bounceGravity;
@@ -90,15 +90,15 @@ public class Sword_Skill : Skill
 
     protected override void Update()
     {
-        if (Input.GetKeyUp(KeyCode.Mouse1))
-            finalDir = new Vector2(AimDirection().normalized.x * launchForce.x, AimDirection().normalized.y * launchForce.y);
+        if (GameInput.GetUp(GameAction.ThrowSword))
+            launchVelocity = new Vector2(AimDirection().normalized.x * launchForce.x, AimDirection().normalized.y * launchForce.y);
 
 
-        if (Input.GetKey(KeyCode.Mouse1))
+        if (GameInput.Get(GameAction.ThrowSword))
         {
             for (int i = 0; i < dots.Length; i++)
             {
-                dots[i].transform.position = DotsPosition(i * spaceBeetwenDots);
+                dots[i].transform.position = GetDotPosition(i * spaceBetweenDots);
             }
         }
     }
@@ -117,11 +117,11 @@ public class Sword_Skill : Skill
             newSwordScript.SetupSpin(true, maxTravelDistance, spinDuration,hitCooldown);
 
 
-        newSwordScript.SetupSword(finalDir, swordGravity, player, freezeTimeDuration, returnSpeed);
+        newSwordScript.SetupSword(launchVelocity, swordGravity, player, freezeTimeDuration, returnSpeed);
 
         player.AssignNewSword(newSword);
 
-        DotsActive(false);
+        SetDotsActive(false);
     }
 
 
@@ -134,7 +134,7 @@ public class Sword_Skill : Skill
         UnlockSpinSword();
         UnlockPierceSword();
         UnlockTimeStop();
-        UnlockVulnurable();
+        UnlockVulnerable();
     }
     private void UnlockTimeStop()
     {
@@ -142,7 +142,7 @@ public class Sword_Skill : Skill
             timeStopUnlocked = true;
     }
     
-    private void UnlockVulnurable()
+    private void UnlockVulnerable()
     {
         if (vulnerableUnlockButton.unlocked)
             vulnerableUnlocked = true;
@@ -188,7 +188,7 @@ public class Sword_Skill : Skill
         return direction;
     }
 
-    public void DotsActive(bool _isActive)
+    public void SetDotsActive(bool _isActive)
     {
         for (int i = 0; i < dots.Length; i++)
         {
@@ -196,7 +196,7 @@ public class Sword_Skill : Skill
         }
     }
 
-    private void GenereateDots()
+    private void GenerateDots()
     {
         dots = new GameObject[numberOfDots];
         for (int i = 0; i < numberOfDots; i++)
@@ -206,7 +206,7 @@ public class Sword_Skill : Skill
         }
     }
 
-    private Vector2 DotsPosition(float t)
+    private Vector2 GetDotPosition(float t)
     {
         Vector2 position = (Vector2)player.transform.position + new Vector2(
             AimDirection().normalized.x * launchForce.x,

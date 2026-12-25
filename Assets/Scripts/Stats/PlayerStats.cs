@@ -13,10 +13,9 @@ public class PlayerStats : CharacterStats
         player= GetComponent<Player>();
     }
 
-    public override void TakeDamage(int _damage)
+    public override void OnHitTaken()
     {
-        base.TakeDamage(_damage);
-        GameConditionManager.instance.takeHit();
+        GameConditionManager.instance.CountHitTaken();
     }
 
     protected override void Die()

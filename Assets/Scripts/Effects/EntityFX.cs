@@ -7,7 +7,7 @@ using UnityEngine.Rendering;
 public class EntityFX : MonoBehaviour
 {
     protected Player player;
-    protected SpriteRenderer sr;
+    protected SpriteRenderer spriteRenderer;
 
     [Header("Pop Up Text")]
     [SerializeField] private GameObject popUpTextPrefab;
@@ -18,8 +18,8 @@ public class EntityFX : MonoBehaviour
 
     [Header("Flash FX")]
     [SerializeField] private float flashDuration;
-    [SerializeField] private Material hitMat;
-    private Material originalMat;
+    [SerializeField] private Material hitMaterial;
+    private Material originalMaterial;
 
 
     [Header("Ailment colors")]
@@ -36,19 +36,19 @@ public class EntityFX : MonoBehaviour
     [SerializeField] private GameObject hitFx;
     [SerializeField] private GameObject criticalHitFx;
 
-    private GameObject myHealthBar;
+    private GameObject healthBar;
 
 
     
     protected virtual void Start()
     {
-        sr = GetComponentInChildren<SpriteRenderer>();
+        spriteRenderer = GetComponentInChildren<SpriteRenderer>();
         player = PlayerManager.instance.player;
         
-        originalMat = sr.material;
+        originalMaterial = spriteRenderer.material;
 
 
-        myHealthBar = GetComponentInChildren<UI_HealthBar>(true).gameObject;
+        healthBar = GetComponentInChildren<UI_HealthBar>(true).gameObject;
     }
 
 
@@ -67,45 +67,45 @@ public class EntityFX : MonoBehaviour
  
     
 
-    public void MakeTransprent(bool _transprent)
+    public void MakeTransparent(bool _transparent)
     {
-        if (_transprent)
+        if (_transparent)
         {
-            myHealthBar.SetActive(false);
-            sr.color = Color.clear;
+            healthBar.SetActive(false);
+            spriteRenderer.color = Color.clear;
         }
         else
         {
-            myHealthBar.SetActive(true);
-            sr.color = Color.white;
+            healthBar.SetActive(true);
+            spriteRenderer.color = Color.white;
         }
     }
 
 
     private IEnumerator FlashFX()
     {
-        sr.material = hitMat;
-        Color currentColor = sr.color;
-        sr.color = Color.white;
+        spriteRenderer.material = hitMaterial;
+        Color currentColor = spriteRenderer.color;
+        spriteRenderer.color = Color.white;
 
         yield return new WaitForSeconds(flashDuration);
 
-        sr.color = currentColor;
-        sr.material = originalMat;
+        spriteRenderer.color = currentColor;
+        spriteRenderer.material = originalMaterial;
     }
 
     private void RedColorBlink()
     {
-        if (sr.color != Color.white)
-            sr.color = Color.white;
+        if (spriteRenderer.color != Color.white)
+            spriteRenderer.color = Color.white;
         else
-            sr.color = Color.red;
+            spriteRenderer.color = Color.red;
     }
 
     private void CancelColorChange()
     {
         CancelInvoke();
-        sr.color = Color.white;
+        spriteRenderer.color = Color.white;
 
         igniteFx.Stop();
         chillFx.Stop();
@@ -138,25 +138,25 @@ public class EntityFX : MonoBehaviour
 
     private void IgniteColorFx()
     {
-        if (sr.color != igniteColor[0])
-            sr.color = igniteColor[0];
+        if (spriteRenderer.color != igniteColor[0])
+            spriteRenderer.color = igniteColor[0];
         else
-            sr.color = igniteColor[1];
+            spriteRenderer.color = igniteColor[1];
     }
     private void ChillColorFx()
     {
-        if (sr.color != chillColor[0])
-            sr.color = chillColor[0];
+        if (spriteRenderer.color != chillColor[0])
+            spriteRenderer.color = chillColor[0];
         else
-            sr.color = chillColor[1];
+            spriteRenderer.color = chillColor[1];
     }
 
     private void ShockColorFx()
     {
-        if (sr.color != shockColor[0])
-            sr.color = shockColor[0];
+        if (spriteRenderer.color != shockColor[0])
+            spriteRenderer.color = shockColor[0];
         else
-            sr.color = shockColor[1];
+            spriteRenderer.color = shockColor[1];
     }
 
     public void CreateHitFx(Transform _target,bool _critical)
@@ -167,7 +167,7 @@ public class EntityFX : MonoBehaviour
         float xPosition = Random.Range(-.5f, .5f);
         float yPosition = Random.Range(-.5f, .5f);
 
-        Vector3 hitFxRotaion = new Vector3(0,0,zRotation);
+        Vector3 hitFxRotation = new Vector3(0,0,zRotation);
 
         GameObject hitPrefab = hitFx;
 
@@ -178,15 +178,15 @@ public class EntityFX : MonoBehaviour
             float yRotation = 0;
             zRotation = Random.Range(-45, 45);
 
-            if (GetComponent<Entity>().facingDir == -1)
+            if (GetComponent<Entity>().facingDirection == -1)
                 yRotation = 180;
 
-            hitFxRotaion = new Vector3(0, yRotation, zRotation);
+            hitFxRotation = new Vector3(0, yRotation, zRotation);
 
         }
 
         GameObject newHitFx = Instantiate(hitPrefab, _target.position + new Vector3(xPosition, yPosition), Quaternion.identity); // uncomment this if you want particle to follow target ,_target);
-        newHitFx.transform.Rotate(hitFxRotaion);
+        newHitFx.transform.Rotate(hitFxRotation);
         Destroy(newHitFx, .5f);
     }
 }

@@ -9,7 +9,7 @@ using UnityEngine;
 [RequireComponent(typeof(ItemDrop))]
 public class Enemy : Entity
 {
-    [SerializeField] protected LayerMask whatIsPlayer;
+    [SerializeField] protected LayerMask playerLayer;
 
 
     [Header("Stunned info")]
@@ -25,7 +25,7 @@ public class Enemy : Entity
     private float defaultMoveSpeed;
 
     [Header("Attack info")]
-    public float agroDistance = 2;
+    public float aggroDistance = 2;
     public float attackDistance = 2;
     public float attackCooldown;
     public float minAttackCooldown = 1;
@@ -34,8 +34,17 @@ public class Enemy : Entity
 
     public EnemyStateMachine stateMachine { get; private set; }
     public EntityFX fx { get; private set; }
-    private Player player;
     public string lastAnimBoolName {  get; private set; }
+
+    #region States
+    public EnemyState idleState { get; protected set; }
+    public EnemyState moveState { get; protected set; }
+    public EnemyState battleState { get; protected set; }
+    public EnemyState attackState { get; protected set; }
+    public EnemyState stunnedState { get; protected set; }
+    public EnemyState deadState { get; protected set; }
+    #endregion
+
     protected override void Awake()
     {
         base.Awake();
@@ -49,6 +58,8 @@ public class Enemy : Entity
         base.Start();
 
         fx = GetComponent<EntityFX>();
+
+        stateMachine.Initialize(idleState);
     }
 
     protected override void Update()
@@ -67,7 +78,7 @@ public class Enemy : Entity
     public override void SlowEntityBy(float _slowPercentage, float _slowDuration)
     {
         moveSpeed = moveSpeed * (1 - _slowPercentage);
-        anim.speed = anim.speed * (1 - _slowPercentage);
+        animator.speed = animator.speed * (1 - _slowPercentage);
 
         Invoke("ReturnDefaultSpeed", _slowDuration);
     }
@@ -84,12 +95,12 @@ public class Enemy : Entity
         if (_timeFrozen)
         {
             moveSpeed = 0;
-            anim.speed = 0;
+            animator.speed = 0;
         }
         else
         {
             moveSpeed = defaultMoveSpeed;
-            anim.speed = 1;
+            animator.speed = 1;
         }
     }
 
@@ -123,11 +134,38 @@ public class Enemy : Entity
         if (canBeStunned)
         {
             CloseCounterAttackWindow();
+
+            if (stunnedState != null)
+                stateMachine.ChangeState(stunnedState);
+
             return true;
         }
 
         return false;
     }
+
+    public bool CanAttack()
+    {
+        if (Time.time >= lastTimeAttacked + attackCooldown)
+        {
+            attackCooldown = Random.Range(minAttackCooldown, maxAttackCooldown);
+            lastTimeAttacked = Time.time;
+            return true;
+        }
+
+        return false;
+    }
+
+    public override void Die()
+    {
+        base.Die();
+
+        CountDeath();
+        stateMachine.ChangeState(deadState);
+    }
+
+    // What this enemy adds to the stage's win condition
+    protected virtual void CountDeath() => GameConditionManager.instance.AddEnemyDeath();
 
     public virtual void AnimationFinishTrigger() => stateMachine.currentState.AnimationFinishTrigger();
     public virtual void AnimationSpecialAttackTrigger()
@@ -135,12 +173,12 @@ public class Enemy : Entity
 
     }
 
-    public virtual RaycastHit2D IsPlayerDetected() => Physics2D.Raycast(wallCheck.position, Vector2.right * facingDir, 50, whatIsPlayer);
+    public virtual RaycastHit2D IsPlayerDetected() => Physics2D.Raycast(wallCheck.position, Vector2.right * facingDirection, 50, playerLayer);
     protected override void OnDrawGizmos()
     {
         base.OnDrawGizmos();
 
         Gizmos.color = Color.yellow;
-        Gizmos.DrawLine(transform.position, new Vector3(transform.position.x + attackDistance * facingDir, transform.position.y));
+        Gizmos.DrawLine(transform.position, new Vector3(transform.position.x + attackDistance * facingDirection, transform.position.y));
     }
 }

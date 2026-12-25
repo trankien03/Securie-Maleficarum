@@ -16,6 +16,6 @@ public class UI_Condition : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        condition.text = GameConditionManager.instance.getCondition();
+        condition.text = GameConditionManager.instance.GetConditionText();
     }
 }

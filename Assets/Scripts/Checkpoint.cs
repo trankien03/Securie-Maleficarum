@@ -4,13 +4,13 @@ using UnityEngine;
 
 public class Checkpoint : MonoBehaviour
 {
-    private Animator anim;
+    private Animator animator;
     public string id;
     public bool activationStatus;
 
     private void Start()
     {
-        anim = GetComponent<Animator>();
+        animator = GetComponent<Animator>();
     }
 
     [ContextMenu("Generate checkpoint id")]
@@ -34,6 +34,6 @@ public class Checkpoint : MonoBehaviour
         
 
         activationStatus = true;
-        anim.SetBool("active", true);
+        animator.SetBool("active", true);
     }
 }

@@ -10,6 +10,7 @@ public class UI_MainMenu : MonoBehaviour
     [SerializeField] private GameObject selectStageUI;
     [SerializeField] private GameObject mainMenuUI;
     [SerializeField] private GameObject tutorialMenuUI;
+    [SerializeField] private GameObject clearDataUI;
     [SerializeField] UI_FadeScreen fadeScreen;
 
 
@@ -24,38 +25,55 @@ public class UI_MainMenu : MonoBehaviour
         selectStageUI.SetActive(false);
         tutorialMenuUI.SetActive(false);
         mainMenuUI.SetActive(true);
-        SaveManager.instance.findAndLoad();
+        clearDataUI.SetActive(false);
+        LoadStagePoints();
     }
 
-    public void ClearData()
+    private void Update()
     {
+        if (!GameInput.GetDown(GameAction.Pause))
+            return;
 
+        if (clearDataUI.activeSelf)
+            KeepData();
+        else if (!mainMenuUI.activeSelf)
+            Back();
+    }
+
+    // Only asks, EraseAllData is what deletes the progress
+    public void ClearData() => clearDataUI.SetActive(true);
+
+    public void KeepData() => clearDataUI.SetActive(false);
+
+    public void EraseAllData()
+    {
         SaveManager.instance.DeleteSavedData();
-    }
-    private string getIndex(float x)
-    {
-        if (x == 0) return "";
-        if (x < 2500) return "B";
-        if (x <= 3000) return "A";
-        if (x <= 3500) return "S";
-        return "SS";
+        LoadStagePoints();
+        clearDataUI.SetActive(false);
     }
 
-    private string getPoint(float x)
+    private string GetIndex(float x)
     {
-        string str = Mathf.FloorToInt(x) + " (" + getIndex(x) + ")";
-        return str;
+        return GameConditionManager.GetRating(x);
     }
-    public void FixedUpdate()
-    {
-        SaveManager.instance.findAndLoad();
-        Debug.Log(StagePoint.instance.getCurrentPoint("stage1"));
-        stage1.text = getPoint(StagePoint.instance.getCurrentPoint("stage1"));
 
-        stage2.text = getPoint(StagePoint.instance.getCurrentPoint("stage2"));
-        stage3.text = getPoint(StagePoint.instance.getCurrentPoint("stage3"));
-        stage4.text = getPoint(StagePoint.instance.getCurrentPoint("stage4"));
-        stage5.text = getPoint(StagePoint.instance.getCurrentPoint("stage5"));
+    private string GetPoint(float x)
+    {
+        if (x == 0)
+            return "<color=#A79F95>Not cleared</color>";
+
+        return Mathf.FloorToInt(x) + "   <color=#E3A444>" + GetIndex(x) + "</color>";
+    }
+    private void LoadStagePoints()
+    {
+        SaveManager.instance.FindAndLoad();
+
+        stage1.text = GetPoint(StagePoint.instance.GetCurrentPoint("stage1"));
+
+        stage2.text = GetPoint(StagePoint.instance.GetCurrentPoint("stage2"));
+        stage3.text = GetPoint(StagePoint.instance.GetCurrentPoint("stage3"));
+        stage4.text = GetPoint(StagePoint.instance.GetCurrentPoint("stage4"));
+        stage5.text = GetPoint(StagePoint.instance.GetCurrentPoint("stage5"));
 
     }
     public void ExitGame()

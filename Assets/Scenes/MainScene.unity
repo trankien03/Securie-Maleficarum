@@ -4684,7 +4684,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 254001574}
         m_TargetAssemblyTypeName: UI_VolumeSlider, Assembly-CSharp
-        m_MethodName: SliderValue
+        m_MethodName: SetVolume
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -4707,7 +4707,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   slider: {fileID: 254001573}
-  parametr: sfx
+  parameter: sfx
   audioMixer: {fileID: 24100000, guid: b7725e6b8fda8d845bed26b071ee56d1, type: 2}
   multiplier: 25
 --- !u!1 &273800611
@@ -5915,7 +5915,7 @@ MonoBehaviour:
   yLimit: 540
   xOffset: 150
   yOffset: 150
-  skillText: {fileID: 1377384998}
+  skillDescription: {fileID: 1377384998}
   skillName: {fileID: 1838090058}
   skillCost: {fileID: 232804527}
   defaultNameFontSize: 34
@@ -8246,7 +8246,7 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5413061283600725298, guid: c1a2356bb51a6194d985ea5b453dfdfb, type: 3}
-      propertyPath: lightingDamage.baseValue
+      propertyPath: lightningDamage.baseValue
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5413061283600725300, guid: c1a2356bb51a6194d985ea5b453dfdfb, type: 3}
@@ -8258,19 +8258,19 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5413061283600725308, guid: c1a2356bb51a6194d985ea5b453dfdfb, type: 3}
-      propertyPath: possibleItemDrop
+      propertyPath: amountOfDrops
       value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 5413061283600725308, guid: c1a2356bb51a6194d985ea5b453dfdfb, type: 3}
-      propertyPath: possibleDrop.Array.size
+      propertyPath: possibleDrops.Array.size
       value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 5413061283600725308, guid: c1a2356bb51a6194d985ea5b453dfdfb, type: 3}
-      propertyPath: possibleDrop.Array.data[5]
+      propertyPath: possibleDrops.Array.data[5]
       value: 
       objectReference: {fileID: 11400000, guid: 55da85115cf167c4a877b0b12db35657, type: 2}
     - target: {fileID: 5413061283600725308, guid: c1a2356bb51a6194d985ea5b453dfdfb, type: 3}
-      propertyPath: possibleDrop.Array.data[6]
+      propertyPath: possibleDrops.Array.data[6]
       value: 
       objectReference: {fileID: 11400000, guid: a6db18dbbf7476d4c82b3588f2b89f75, type: 2}
     m_RemovedComponents: []
@@ -11525,7 +11525,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 678401629}
         m_TargetAssemblyTypeName: UI_VolumeSlider, Assembly-CSharp
-        m_MethodName: SliderValue
+        m_MethodName: SetVolume
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -11548,7 +11548,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   slider: {fileID: 678401628}
-  parametr: bgm
+  parameter: bgm
   audioMixer: {fileID: 24100000, guid: b7725e6b8fda8d845bed26b071ee56d1, type: 2}
   multiplier: 25
 --- !u!198 &678774036 stripped
@@ -11811,7 +11811,7 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5413061283600725298, guid: c1a2356bb51a6194d985ea5b453dfdfb, type: 3}
-      propertyPath: lightingDamage.baseValue
+      propertyPath: lightningDamage.baseValue
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5413061283600725300, guid: c1a2356bb51a6194d985ea5b453dfdfb, type: 3}
@@ -11823,19 +11823,19 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5413061283600725308, guid: c1a2356bb51a6194d985ea5b453dfdfb, type: 3}
-      propertyPath: possibleItemDrop
+      propertyPath: amountOfDrops
       value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 5413061283600725308, guid: c1a2356bb51a6194d985ea5b453dfdfb, type: 3}
-      propertyPath: possibleDrop.Array.size
+      propertyPath: possibleDrops.Array.size
       value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 5413061283600725308, guid: c1a2356bb51a6194d985ea5b453dfdfb, type: 3}
-      propertyPath: possibleDrop.Array.data[5]
+      propertyPath: possibleDrops.Array.data[5]
       value: 
       objectReference: {fileID: 11400000, guid: 55da85115cf167c4a877b0b12db35657, type: 2}
     - target: {fileID: 5413061283600725308, guid: c1a2356bb51a6194d985ea5b453dfdfb, type: 3}
-      propertyPath: possibleDrop.Array.data[6]
+      propertyPath: possibleDrops.Array.data[6]
       value: 
       objectReference: {fileID: 11400000, guid: a6db18dbbf7476d4c82b3588f2b89f75, type: 2}
     m_RemovedComponents: []
@@ -17869,7 +17869,7 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5413061283600725298, guid: c1a2356bb51a6194d985ea5b453dfdfb, type: 3}
-      propertyPath: lightingDamage.baseValue
+      propertyPath: lightningDamage.baseValue
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5413061283600725300, guid: c1a2356bb51a6194d985ea5b453dfdfb, type: 3}
@@ -17881,19 +17881,19 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5413061283600725308, guid: c1a2356bb51a6194d985ea5b453dfdfb, type: 3}
-      propertyPath: possibleItemDrop
+      propertyPath: amountOfDrops
       value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 5413061283600725308, guid: c1a2356bb51a6194d985ea5b453dfdfb, type: 3}
-      propertyPath: possibleDrop.Array.size
+      propertyPath: possibleDrops.Array.size
       value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 5413061283600725308, guid: c1a2356bb51a6194d985ea5b453dfdfb, type: 3}
-      propertyPath: possibleDrop.Array.data[5]
+      propertyPath: possibleDrops.Array.data[5]
       value: 
       objectReference: {fileID: 11400000, guid: 55da85115cf167c4a877b0b12db35657, type: 2}
     - target: {fileID: 5413061283600725308, guid: c1a2356bb51a6194d985ea5b453dfdfb, type: 3}
-      propertyPath: possibleDrop.Array.data[6]
+      propertyPath: possibleDrops.Array.data[6]
       value: 
       objectReference: {fileID: 11400000, guid: a6db18dbbf7476d4c82b3588f2b89f75, type: 2}
     m_RemovedComponents: []
@@ -18865,7 +18865,7 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5413061283600725298, guid: c1a2356bb51a6194d985ea5b453dfdfb, type: 3}
-      propertyPath: lightingDamage.baseValue
+      propertyPath: lightningDamage.baseValue
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5413061283600725300, guid: c1a2356bb51a6194d985ea5b453dfdfb, type: 3}
@@ -18877,19 +18877,19 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5413061283600725308, guid: c1a2356bb51a6194d985ea5b453dfdfb, type: 3}
-      propertyPath: possibleItemDrop
+      propertyPath: amountOfDrops
       value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 5413061283600725308, guid: c1a2356bb51a6194d985ea5b453dfdfb, type: 3}
-      propertyPath: possibleDrop.Array.size
+      propertyPath: possibleDrops.Array.size
       value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 5413061283600725308, guid: c1a2356bb51a6194d985ea5b453dfdfb, type: 3}
-      propertyPath: possibleDrop.Array.data[5]
+      propertyPath: possibleDrops.Array.data[5]
       value: 
       objectReference: {fileID: 11400000, guid: 55da85115cf167c4a877b0b12db35657, type: 2}
     - target: {fileID: 5413061283600725308, guid: c1a2356bb51a6194d985ea5b453dfdfb, type: 3}
-      propertyPath: possibleDrop.Array.data[6]
+      propertyPath: possibleDrops.Array.data[6]
       value: 
       objectReference: {fileID: 11400000, guid: a6db18dbbf7476d4c82b3588f2b89f75, type: 2}
     m_RemovedComponents: []
@@ -19628,7 +19628,7 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5413061283600725298, guid: c1a2356bb51a6194d985ea5b453dfdfb, type: 3}
-      propertyPath: lightingDamage.baseValue
+      propertyPath: lightningDamage.baseValue
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5413061283600725300, guid: c1a2356bb51a6194d985ea5b453dfdfb, type: 3}
@@ -19640,19 +19640,19 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5413061283600725308, guid: c1a2356bb51a6194d985ea5b453dfdfb, type: 3}
-      propertyPath: possibleItemDrop
+      propertyPath: amountOfDrops
       value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 5413061283600725308, guid: c1a2356bb51a6194d985ea5b453dfdfb, type: 3}
-      propertyPath: possibleDrop.Array.size
+      propertyPath: possibleDrops.Array.size
       value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 5413061283600725308, guid: c1a2356bb51a6194d985ea5b453dfdfb, type: 3}
-      propertyPath: possibleDrop.Array.data[5]
+      propertyPath: possibleDrops.Array.data[5]
       value: 
       objectReference: {fileID: 11400000, guid: 55da85115cf167c4a877b0b12db35657, type: 2}
     - target: {fileID: 5413061283600725308, guid: c1a2356bb51a6194d985ea5b453dfdfb, type: 3}
-      propertyPath: possibleDrop.Array.data[6]
+      propertyPath: possibleDrops.Array.data[6]
       value: 
       objectReference: {fileID: 11400000, guid: a6db18dbbf7476d4c82b3588f2b89f75, type: 2}
     m_RemovedComponents: []
@@ -29466,7 +29466,7 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5413061283600725298, guid: c1a2356bb51a6194d985ea5b453dfdfb, type: 3}
-      propertyPath: lightingDamage.baseValue
+      propertyPath: lightningDamage.baseValue
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5413061283600725300, guid: c1a2356bb51a6194d985ea5b453dfdfb, type: 3}
@@ -29478,19 +29478,19 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5413061283600725308, guid: c1a2356bb51a6194d985ea5b453dfdfb, type: 3}
-      propertyPath: possibleItemDrop
+      propertyPath: amountOfDrops
       value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 5413061283600725308, guid: c1a2356bb51a6194d985ea5b453dfdfb, type: 3}
-      propertyPath: possibleDrop.Array.size
+      propertyPath: possibleDrops.Array.size
       value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 5413061283600725308, guid: c1a2356bb51a6194d985ea5b453dfdfb, type: 3}
-      propertyPath: possibleDrop.Array.data[5]
+      propertyPath: possibleDrops.Array.data[5]
       value: 
       objectReference: {fileID: 11400000, guid: 55da85115cf167c4a877b0b12db35657, type: 2}
     - target: {fileID: 5413061283600725308, guid: c1a2356bb51a6194d985ea5b453dfdfb, type: 3}
-      propertyPath: possibleDrop.Array.data[6]
+      propertyPath: possibleDrops.Array.data[6]
       value: 
       objectReference: {fileID: 11400000, guid: a6db18dbbf7476d4c82b3588f2b89f75, type: 2}
     m_RemovedComponents: []
@@ -30063,9 +30063,9 @@ MonoBehaviour:
   stash: []
   inventorySlotParent: {fileID: 514710781}
   stashSlotParent: {fileID: 1305991360}
-  equpmentSlotParent: {fileID: 586833452}
+  equipmentSlotParent: {fileID: 586833452}
   statSlotParent: {fileID: 779268895}
-  itemDataBase:
+  itemDatabase:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 11400000, guid: 9209f5c03870ad140b30358835f156bb, type: 2}
@@ -30726,7 +30726,7 @@ MonoBehaviour:
   fadeScreen: {fileID: 1590201359}
   endText: {fileID: 56013356}
   restartButton: {fileID: 956652572}
-  charcaterUI: {fileID: 409169062}
+  characterUI: {fileID: 409169062}
   skillTreeUI: {fileID: 553883374}
   craftUI: {fileID: 990257072}
   optionsUI: {fileID: 845239263}
@@ -35749,7 +35749,7 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5413061283600725298, guid: c1a2356bb51a6194d985ea5b453dfdfb, type: 3}
-      propertyPath: lightingDamage.baseValue
+      propertyPath: lightningDamage.baseValue
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5413061283600725300, guid: c1a2356bb51a6194d985ea5b453dfdfb, type: 3}
@@ -35761,19 +35761,19 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5413061283600725308, guid: c1a2356bb51a6194d985ea5b453dfdfb, type: 3}
-      propertyPath: possibleItemDrop
+      propertyPath: amountOfDrops
       value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 5413061283600725308, guid: c1a2356bb51a6194d985ea5b453dfdfb, type: 3}
-      propertyPath: possibleDrop.Array.size
+      propertyPath: possibleDrops.Array.size
       value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 5413061283600725308, guid: c1a2356bb51a6194d985ea5b453dfdfb, type: 3}
-      propertyPath: possibleDrop.Array.data[5]
+      propertyPath: possibleDrops.Array.data[5]
       value: 
       objectReference: {fileID: 11400000, guid: 55da85115cf167c4a877b0b12db35657, type: 2}
     - target: {fileID: 5413061283600725308, guid: c1a2356bb51a6194d985ea5b453dfdfb, type: 3}
-      propertyPath: possibleDrop.Array.data[6]
+      propertyPath: possibleDrops.Array.data[6]
       value: 
       objectReference: {fileID: 11400000, guid: a6db18dbbf7476d4c82b3588f2b89f75, type: 2}
     m_RemovedComponents: []
@@ -37808,14 +37808,14 @@ MonoBehaviour:
   cloneAttackUnlockButton: {fileID: 1935701756}
   cloneAttackMultiplier: 0.3
   canAttack: 0
-  aggresiveCloneUnlockButton: {fileID: 976701345}
-  aggresiveCloneAttackMultiplier: 0.8
-  multipleUnlockButton: {fileID: 1249616485}
+  aggressiveCloneUnlockButton: {fileID: 976701345}
+  aggressiveCloneAttackMultiplier: 0.8
+  multiCloneUnlockButton: {fileID: 1249616485}
   multiCloneAttackMultiplier: 0.3
   canDuplicateClone: 0
   chanceToDuplicate: 99
-  crystalInseadUnlockButton: {fileID: 170117334}
-  crystalInseadOfClone: 0
+  crystalInsteadUnlockButton: {fileID: 170117334}
+  crystalInsteadOfClone: 0
 --- !u!114 &1954985850
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -37852,7 +37852,7 @@ MonoBehaviour:
   timeStopUnlockButton: {fileID: 1755895159}
   vulnerableUnlockButton: {fileID: 1242629081}
   numberOfDots: 20
-  spaceBeetwenDots: 0.07
+  spaceBetweenDots: 0.07
   dotPrefab: {fileID: 9037650428537424703, guid: 5e4a7745cf1d09840b73d39b761e1f77, type: 3}
   dotsParent: {fileID: 1126719947}
 --- !u!114 &1954985851
@@ -37869,12 +37869,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cooldown: 60
   cooldownTimer: 0
-  blackHoleUnlockButton: {fileID: 8259679}
+  blackholeUnlockButton: {fileID: 8259679}
   blackholeUnlocked: 0
   amountOfAttacks: 15
   cloneCooldown: 0.35
   blackholeDuration: 3
-  blackHolePrefab: {fileID: 520593862408160113, guid: 5f23b46a9bf19fe48945cd86a907c1d6, type: 3}
+  blackholePrefab: {fileID: 520593862408160113, guid: 5f23b46a9bf19fe48945cd86a907c1d6, type: 3}
   maxSize: 15
   growSpeed: 3
   shrinkSpeed: 6
@@ -37894,21 +37894,21 @@ MonoBehaviour:
   cooldownTimer: 0
   crystalDuration: 1.5
   crystalPrefab: {fileID: 4017398500736977651, guid: dc0a3fa34257af146a6a54bbdfdf5719, type: 3}
-  unlockCloneInstaedButton: {fileID: 46671541}
+  cloneInsteadUnlockButton: {fileID: 46671541}
   cloneInsteadOfCrystal: 0
-  unlockCrystalButton: {fileID: 1425335085}
-  unlockExplosiveButton: {fileID: 975729232}
-  explisoveCooldown: 3.5
+  crystalUnlockButton: {fileID: 1425335085}
+  explosiveUnlockButton: {fileID: 975729232}
+  explosiveCooldown: 3.5
   canExplode: 0
-  unlockMovingCrystalButton: {fileID: 1136683794}
+  movingCrystalUnlockButton: {fileID: 1136683794}
   canMoveToEnemy: 0
   moveSpeed: 4
-  unlockMultiStackButton: {fileID: 342736776}
+  multiStackUnlockButton: {fileID: 342736776}
   canUseMultiStacks: 0
   amountOfStacks: 3
   multiStackCooldown: 4
-  useTimeWondow: 2.5
-  crystalLeft:
+  useTimeWindow: 2.5
+  crystalsLeft:
   - {fileID: 4017398500736977651, guid: dc0a3fa34257af146a6a54bbdfdf5719, type: 3}
   - {fileID: 4017398500736977651, guid: dc0a3fa34257af146a6a54bbdfdf5719, type: 3}
   - {fileID: 4017398500736977651, guid: dc0a3fa34257af146a6a54bbdfdf5719, type: 3}
@@ -37928,7 +37928,7 @@ MonoBehaviour:
   cooldownTimer: 0
   parryUnlockButton: {fileID: 1685389488}
   restoreUnlockButton: {fileID: 2120320692}
-  restoreHealthPerentage: 0.05
+  restoreHealthPercentage: 0.05
   parryWithMirageUnlockButton: {fileID: 873241599}
 --- !u!114 &1954985854
 MonoBehaviour:
@@ -37944,11 +37944,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cooldown: 0
   cooldownTimer: 0
-  unlockDodgeButton: {fileID: 779618645}
+  dodgeUnlockButton: {fileID: 779618645}
   evasionAmount: 10
   dodgeUnlocked: 0
-  unlockMirageDodge: {fileID: 1485954930}
-  dodgeMirageUnlocked: 0
+  mirageDodgeUnlockButton: {fileID: 1485954930}
+  mirageDodgeUnlocked: 0
 --- !u!1 &1959016052
 GameObject:
   m_ObjectHideFlags: 0
@@ -39662,7 +39662,7 @@ PrefabInstance:
       value: 25
       objectReference: {fileID: 0}
     - target: {fileID: 5413061283600725298, guid: c1a2356bb51a6194d985ea5b453dfdfb, type: 3}
-      propertyPath: percantageModifier
+      propertyPath: percentageModifier
       value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 5413061283600725298, guid: c1a2356bb51a6194d985ea5b453dfdfb, type: 3}
@@ -39670,7 +39670,7 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5413061283600725298, guid: c1a2356bb51a6194d985ea5b453dfdfb, type: 3}
-      propertyPath: lightingDamage.baseValue
+      propertyPath: lightningDamage.baseValue
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5413061283600725300, guid: c1a2356bb51a6194d985ea5b453dfdfb, type: 3}
@@ -39682,19 +39682,19 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5413061283600725308, guid: c1a2356bb51a6194d985ea5b453dfdfb, type: 3}
-      propertyPath: possibleItemDrop
+      propertyPath: amountOfDrops
       value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 5413061283600725308, guid: c1a2356bb51a6194d985ea5b453dfdfb, type: 3}
-      propertyPath: possibleDrop.Array.size
+      propertyPath: possibleDrops.Array.size
       value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 5413061283600725308, guid: c1a2356bb51a6194d985ea5b453dfdfb, type: 3}
-      propertyPath: possibleDrop.Array.data[5]
+      propertyPath: possibleDrops.Array.data[5]
       value: 
       objectReference: {fileID: 11400000, guid: 55da85115cf167c4a877b0b12db35657, type: 2}
     - target: {fileID: 5413061283600725308, guid: c1a2356bb51a6194d985ea5b453dfdfb, type: 3}
-      propertyPath: possibleDrop.Array.data[6]
+      propertyPath: possibleDrops.Array.data[6]
       value: 
       objectReference: {fileID: 11400000, guid: a6db18dbbf7476d4c82b3588f2b89f75, type: 2}
     m_RemovedComponents: []
@@ -41534,8 +41534,8 @@ MonoBehaviour:
   swordImage: {fileID: 1558901046}
   blackholeImage: {fileID: 1172069448}
   flaskImage: {fileID: 467408049}
-  currentSouls: {fileID: 1569758158}
-  soulsAmount: 0
+  goldText: {fileID: 1569758158}
+  shownGold: 0
   increaseRate: 250
 --- !u!114 &4040031580290300183
 MonoBehaviour:
@@ -42223,91 +42223,91 @@ PrefabInstance:
       value: 250
       objectReference: {fileID: 0}
     - target: {fileID: 5529630772379239638, guid: ed803d54e06511f4e8d3a86dc8f21df9, type: 3}
-      propertyPath: possibleItemDrop
+      propertyPath: amountOfDrops
       value: 15
       objectReference: {fileID: 0}
     - target: {fileID: 5529630772379239638, guid: ed803d54e06511f4e8d3a86dc8f21df9, type: 3}
-      propertyPath: possibleDrop.Array.size
+      propertyPath: possibleDrops.Array.size
       value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 5529630772379239638, guid: ed803d54e06511f4e8d3a86dc8f21df9, type: 3}
-      propertyPath: possibleDrop.Array.data[0]
+      propertyPath: possibleDrops.Array.data[0]
       value: 
       objectReference: {fileID: 11400000, guid: 69369925ed773dd4f904c6f9ad97e8a1, type: 2}
     - target: {fileID: 5529630772379239638, guid: ed803d54e06511f4e8d3a86dc8f21df9, type: 3}
-      propertyPath: possibleDrop.Array.data[1]
+      propertyPath: possibleDrops.Array.data[1]
       value: 
       objectReference: {fileID: 11400000, guid: 9337930988e275044b8e74fa4ca51510, type: 2}
     - target: {fileID: 5529630772379239638, guid: ed803d54e06511f4e8d3a86dc8f21df9, type: 3}
-      propertyPath: possibleDrop.Array.data[2]
+      propertyPath: possibleDrops.Array.data[2]
       value: 
       objectReference: {fileID: 11400000, guid: d4606b3a097405a48b469cfa439b193b, type: 2}
     - target: {fileID: 5529630772379239638, guid: ed803d54e06511f4e8d3a86dc8f21df9, type: 3}
-      propertyPath: possibleDrop.Array.data[3]
+      propertyPath: possibleDrops.Array.data[3]
       value: 
       objectReference: {fileID: 11400000, guid: 23dab0def0f934e4798e7f071ba6ecfa, type: 2}
     - target: {fileID: 5529630772379239638, guid: ed803d54e06511f4e8d3a86dc8f21df9, type: 3}
-      propertyPath: possibleDrop.Array.data[4]
+      propertyPath: possibleDrops.Array.data[4]
       value: 
       objectReference: {fileID: 11400000, guid: a180bc7902d002b4e930905c4affb542, type: 2}
     - target: {fileID: 5529630772379239638, guid: ed803d54e06511f4e8d3a86dc8f21df9, type: 3}
-      propertyPath: possibleDrop.Array.data[5]
+      propertyPath: possibleDrops.Array.data[5]
       value: 
       objectReference: {fileID: 11400000, guid: 14caadcff121d434e8b031ae47985e10, type: 2}
     - target: {fileID: 5529630772379239638, guid: ed803d54e06511f4e8d3a86dc8f21df9, type: 3}
-      propertyPath: possibleDrop.Array.data[6]
+      propertyPath: possibleDrops.Array.data[6]
       value: 
       objectReference: {fileID: 11400000, guid: 5a6cd81aaf50a814cbd0bfa954c58a68, type: 2}
     - target: {fileID: 5529630772379239638, guid: ed803d54e06511f4e8d3a86dc8f21df9, type: 3}
-      propertyPath: possibleDrop.Array.data[7]
+      propertyPath: possibleDrops.Array.data[7]
       value: 
       objectReference: {fileID: 11400000, guid: 851b2617e69f79c4db6a4c9278516982, type: 2}
     - target: {fileID: 5529630772379239638, guid: ed803d54e06511f4e8d3a86dc8f21df9, type: 3}
-      propertyPath: possibleDrop.Array.data[8]
+      propertyPath: possibleDrops.Array.data[8]
       value: 
       objectReference: {fileID: 11400000, guid: 839fd2910ad77e744a35af1a16bb4118, type: 2}
     - target: {fileID: 5529630772379239638, guid: ed803d54e06511f4e8d3a86dc8f21df9, type: 3}
-      propertyPath: possibleDrop.Array.data[9]
+      propertyPath: possibleDrops.Array.data[9]
       value: 
       objectReference: {fileID: 11400000, guid: 6835c34bd80fc9c468d2f549f4b6220a, type: 2}
     - target: {fileID: 5529630772379239638, guid: ed803d54e06511f4e8d3a86dc8f21df9, type: 3}
-      propertyPath: possibleDrop.Array.data[10]
+      propertyPath: possibleDrops.Array.data[10]
       value: 
       objectReference: {fileID: 11400000, guid: eba8ceb1cae4615479d5ce6a9d61367d, type: 2}
     - target: {fileID: 5529630772379239638, guid: ed803d54e06511f4e8d3a86dc8f21df9, type: 3}
-      propertyPath: possibleDrop.Array.data[11]
+      propertyPath: possibleDrops.Array.data[11]
       value: 
       objectReference: {fileID: 11400000, guid: 1fc54958788ad4b49acce7f1d0989161, type: 2}
     - target: {fileID: 5529630772379239638, guid: ed803d54e06511f4e8d3a86dc8f21df9, type: 3}
-      propertyPath: possibleDrop.Array.data[12]
+      propertyPath: possibleDrops.Array.data[12]
       value: 
       objectReference: {fileID: 11400000, guid: a180bc7902d002b4e930905c4affb542, type: 2}
     - target: {fileID: 5529630772379239638, guid: ed803d54e06511f4e8d3a86dc8f21df9, type: 3}
-      propertyPath: possibleDrop.Array.data[13]
+      propertyPath: possibleDrops.Array.data[13]
       value: 
       objectReference: {fileID: 11400000, guid: 14caadcff121d434e8b031ae47985e10, type: 2}
     - target: {fileID: 5529630772379239638, guid: ed803d54e06511f4e8d3a86dc8f21df9, type: 3}
-      propertyPath: possibleDrop.Array.data[14]
+      propertyPath: possibleDrops.Array.data[14]
       value: 
       objectReference: {fileID: 11400000, guid: 5a6cd81aaf50a814cbd0bfa954c58a68, type: 2}
     - target: {fileID: 5529630772379239638, guid: ed803d54e06511f4e8d3a86dc8f21df9, type: 3}
-      propertyPath: possibleDrop.Array.data[15]
+      propertyPath: possibleDrops.Array.data[15]
       value: 
       objectReference: {fileID: 11400000, guid: 851b2617e69f79c4db6a4c9278516982, type: 2}
     - target: {fileID: 5529630772379239638, guid: ed803d54e06511f4e8d3a86dc8f21df9, type: 3}
-      propertyPath: possibleDrop.Array.data[16]
+      propertyPath: possibleDrops.Array.data[16]
       value: 
       objectReference: {fileID: 11400000, guid: 839fd2910ad77e744a35af1a16bb4118, type: 2}
     - target: {fileID: 5529630772379239638, guid: ed803d54e06511f4e8d3a86dc8f21df9, type: 3}
-      propertyPath: possibleDrop.Array.data[17]
+      propertyPath: possibleDrops.Array.data[17]
       value: 
       objectReference: {fileID: 11400000, guid: 6835c34bd80fc9c468d2f549f4b6220a, type: 2}
     - target: {fileID: 5529630772379239638, guid: ed803d54e06511f4e8d3a86dc8f21df9, type: 3}
-      propertyPath: possibleDrop.Array.data[18]
+      propertyPath: possibleDrops.Array.data[18]
       value: 
       objectReference: {fileID: 11400000, guid: eba8ceb1cae4615479d5ce6a9d61367d, type: 2}
     - target: {fileID: 5529630772379239638, guid: ed803d54e06511f4e8d3a86dc8f21df9, type: 3}
-      propertyPath: possibleDrop.Array.data[19]
+      propertyPath: possibleDrops.Array.data[19]
       value: 
       objectReference: {fileID: 11400000, guid: 1fc54958788ad4b49acce7f1d0989161, type: 2}
     - target: {fileID: 5529630772379239639, guid: ed803d54e06511f4e8d3a86dc8f21df9, type: 3}

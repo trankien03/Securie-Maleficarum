@@ -25,7 +25,12 @@ public class PlayerIdleState : PlayerGroundedState
     {
         base.Update();
 
-        if (xInput == player.facingDir && player.IsWallDetected())
+        if (stateMachine.currentState != this)
+            return;
+
+        player.SlideDownSlope();
+
+        if (xInput == player.facingDirection && player.IsWallDetected())
             return;
 
         if(xInput != 0 && !player.isBusy)

@@ -5,11 +5,11 @@ using UnityEngine;
 
 public class PopUpTextFx : MonoBehaviour
 {
-    private TextMeshPro myText;
+    private TextMeshPro textMesh;
 
     [SerializeField] private float speed;
-    [SerializeField] private float desapearanceSpeed;
-    [SerializeField] private float colorDesapearanceSpeed;
+    [SerializeField] private float disappearanceSpeed;
+    [SerializeField] private float colorDisappearanceSpeed;
 
     [SerializeField] private float lifeTime;
 
@@ -18,7 +18,7 @@ public class PopUpTextFx : MonoBehaviour
 
     void Start()
     {
-        myText = GetComponent<TextMeshPro>();
+        textMesh = GetComponent<TextMeshPro>();
         textTimer = lifeTime;
     }
 
@@ -30,14 +30,14 @@ public class PopUpTextFx : MonoBehaviour
 
         if (textTimer < 0)
         {
-            float alpha = myText.color.a - colorDesapearanceSpeed * Time.deltaTime;
-            myText.color = new Color(myText.color.r, myText.color.g, myText.color.b, alpha);
+            float alpha = textMesh.color.a - colorDisappearanceSpeed * Time.deltaTime;
+            textMesh.color = new Color(textMesh.color.r, textMesh.color.g, textMesh.color.b, alpha);
 
 
-            if (myText.color.a < 50)
-                speed = desapearanceSpeed;
+            if (textMesh.color.a < 50)
+                speed = disappearanceSpeed;
 
-            if (myText.color.a <= 0)
+            if (textMesh.color.a <= 0)
                 Destroy(gameObject);
         }
     }

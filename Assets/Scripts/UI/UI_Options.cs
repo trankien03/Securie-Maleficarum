@@ -1,18 +1,18 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class UI_Options : MonoBehaviour
 {
-    // Start is called before the first frame update
-    void Start()
+    [SerializeField] private Toggle fullscreenToggle;
+    [SerializeField] private Toggle screenShakeToggle;
+
+    private void OnEnable()
     {
-        
+        fullscreenToggle.SetIsOnWithoutNotify(GameSettings.fullscreen);
+        screenShakeToggle.SetIsOnWithoutNotify(GameSettings.screenShake);
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    public void ResetControls() => GameInput.ResetToDefaults();
+    public void SetFullscreen(bool _isOn) => GameSettings.fullscreen = _isOn;
+    public void SetScreenShake(bool _isOn) => GameSettings.screenShake = _isOn;
 }

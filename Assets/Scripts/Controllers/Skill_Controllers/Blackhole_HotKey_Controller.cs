@@ -5,33 +5,33 @@ using UnityEngine;
 
 public class Blackhole_HotKey_Controller : MonoBehaviour
 {
-    private SpriteRenderer sr;
-    private KeyCode myHotKey;
-    private TextMeshProUGUI myText;
+    private SpriteRenderer spriteRenderer;
+    private KeyCode hotKey;
+    private TextMeshProUGUI hotKeyText;
 
-    private Transform myEnemy;
-    private Blackhole_Skill_Controller blackHole;
+    private Transform enemyTransform;
+    private Blackhole_Skill_Controller blackhole;
 
-    public void SetupHotKey(KeyCode _myNewHotKey,Transform _myEnemy, Blackhole_Skill_Controller _myBlackHole)
+    public void SetupHotKey(KeyCode _newHotKey,Transform _enemyTransform, Blackhole_Skill_Controller _blackhole)
     {
-        sr = GetComponent<SpriteRenderer>();
-        myText = GetComponentInChildren<TextMeshProUGUI>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
+        hotKeyText = GetComponentInChildren<TextMeshProUGUI>();
 
-        myEnemy = _myEnemy;
-        blackHole = _myBlackHole;
+        enemyTransform = _enemyTransform;
+        blackhole = _blackhole;
 
-        myHotKey = _myNewHotKey;
-        myText.text = _myNewHotKey.ToString();
+        hotKey = _newHotKey;
+        hotKeyText.text = _newHotKey.ToString();
     }
 
     private void Update()
     {
-        if (Input.GetKeyDown(myHotKey))
+        if (Input.GetKeyDown(hotKey))
         {
-            blackHole.AddEnemyToList(myEnemy);
+            blackhole.AddEnemyToList(enemyTransform);
 
-            myText.color = Color.clear;
-            sr.color = Color.clear;
+            hotKeyText.color = Color.clear;
+            spriteRenderer.color = Color.clear;
         }
     }
 }

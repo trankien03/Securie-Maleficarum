@@ -17,11 +17,6 @@ public class UI_CraftSlot : UI_ItemSlot
 
         itemImage.sprite = _data.itemIcon;
         itemText.text = _data.itemName;
-
-        if (itemText.text.Length > 12)
-            itemText.fontSize = itemText.fontSize * .7f;
-        else
-            itemText.fontSize = 24;
     }
 
     public override void OnPointerDown(PointerEventData eventData)

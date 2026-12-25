@@ -12,6 +12,7 @@ public class UI_CraftWindow : MonoBehaviour
     [SerializeField] private Button craftButton;
 
     [SerializeField] private Image[] materialImage;
+    [SerializeField] private TextMeshProUGUI materialsTitle;
 
     public void SetupCraftWindow(ItemData_Equipment _data)
     {
@@ -39,6 +40,9 @@ public class UI_CraftWindow : MonoBehaviour
             materialSlotText.color = Color.white;
         }
 
+
+        if (materialsTitle != null)
+            materialsTitle.text = _data.craftingMaterials.Count > 0 ? "Materials needed" : "No materials needed";
 
         itemIcon.sprite = _data.itemIcon;
         itemName.text = _data.itemName;

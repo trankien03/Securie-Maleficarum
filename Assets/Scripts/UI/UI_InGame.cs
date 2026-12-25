@@ -14,19 +14,26 @@ public class UI_InGame : MonoBehaviour
     [SerializeField] private Image swordImage;
     [SerializeField] private Image blackholeImage;
     [SerializeField] private Image flaskImage;
+    [SerializeField] private Image burningAxeImage;
+    [SerializeField] private TextMeshProUGUI burningAxeHits;
 
     private SkillManager skills;
 
 
     [Header("Souls info")]
-    [SerializeField] private TextMeshProUGUI currentSouls;
-    [SerializeField] private float soulsAmount;
+    [SerializeField] private TextMeshProUGUI goldText;
+    [SerializeField] private float shownGold;
     [SerializeField] private float increaseRate = 100;
 
     void Start()
     {
         if (playerStats != null)
+        {
             playerStats.onHealthChanged += UpdateHealthUI;
+
+            if (playerStats.currentHealth > 0)
+                UpdateHealthUI();
+        }
 
         skills = SkillManager.instance;
     }
@@ -34,25 +41,25 @@ public class UI_InGame : MonoBehaviour
     
     void Update()
     {
-        UpdateSoulsUI();
+        UpdateGoldUI();
 
-        if ((Input.GetKeyDown(KeyCode.LeftShift) || Input.GetKeyDown(KeyCode.K)) && skills.dash.dashUnlocked)
+        if (GameInput.GetDown(GameAction.Dash) && skills.dash.dashUnlocked)
             SetCooldownOf(dashImage);
 
-        if (Input.GetKeyDown(KeyCode.Q) && skills.parry.parryUnlocked)
+        if (GameInput.GetDown(GameAction.Parry) && skills.parry.parryUnlocked)
             SetCooldownOf(parryImage);
 
-        if (Input.GetKeyDown(KeyCode.F) && skills.crystal.crystalUnlocked)
+        if (GameInput.GetDown(GameAction.Crystal) && skills.crystal.crystalUnlocked)
             SetCooldownOf(crystalImage);
 
-        if (Input.GetKeyDown(KeyCode.Mouse1) && skills.sword.swordUnlocked)
+        if (GameInput.GetDown(GameAction.ThrowSword) && skills.sword.swordUnlocked)
             SetCooldownOf(swordImage);
 
-        if (Input.GetKeyDown(KeyCode.R) && skills.blackhole.blackholeUnlocked)
+        if (GameInput.GetDown(GameAction.BlackHole) && skills.blackhole.blackholeUnlocked)
             SetCooldownOf(blackholeImage);
 
 
-        if (Input.GetKeyDown(KeyCode.Alpha1) && Inventory.instance.GetEquipment(EquipmentType.Flask) != null)
+        if (GameInput.GetDown(GameAction.Flask) && Inventory.instance.GetEquipment(EquipmentType.Flask) != null)
             SetCooldownOf(flaskImage);
 
         CheckCooldownOf(dashImage, skills.dash.cooldown);
@@ -63,17 +70,28 @@ public class UI_InGame : MonoBehaviour
 
         CheckCooldownOf(flaskImage, Inventory.instance.flaskCooldown);
 
+        UpdateBurningAxeUI();
+
     }
 
-    private void UpdateSoulsUI()
+    // While the axe burns the slot counts the hits left, the cooldown starts after the last one
+    private void UpdateBurningAxeUI()
     {
-        if (soulsAmount < PlayerManager.instance.GetCurrency())
-            soulsAmount += Time.deltaTime * increaseRate;
+        BurningAxe_Skill burningAxe = skills.burningAxe;
+
+        burningAxeHits.text = burningAxe.isBurning ? burningAxe.hitsLeft.ToString() : "";
+        burningAxeImage.fillAmount = burningAxe.isBurning ? 0 : Mathf.Clamp01(burningAxe.cooldownTimer / burningAxe.cooldown);
+    }
+
+    private void UpdateGoldUI()
+    {
+        if (shownGold < PlayerManager.instance.GetCurrency())
+            shownGold += Time.deltaTime * increaseRate;
         else
-            soulsAmount = PlayerManager.instance.GetCurrency();
+            shownGold = PlayerManager.instance.GetCurrency();
 
 
-        currentSouls.text = ((int)soulsAmount).ToString();
+        goldText.text = ((int)shownGold).ToString();
     }
 
     private void UpdateHealthUI()

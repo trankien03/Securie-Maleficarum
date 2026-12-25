@@ -171,7 +171,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2f355bdc1ea5fc845a7254fed74d86db, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  rb: {fileID: 8730514117533583197}
+  rigidBody: {fileID: 8730514117533583197}
   itemData: {fileID: 0}
 --- !u!61 &8730514117533583194
 BoxCollider2D:

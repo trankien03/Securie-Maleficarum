@@ -7,13 +7,13 @@ public class Blackhole_Skill : Skill
 {
 
 
-    [SerializeField] private UI_SkillTreeSlot blackHoleUnlockButton;
+    [SerializeField] private UI_SkillTreeSlot blackholeUnlockButton;
     public bool blackholeUnlocked;// { get; private set; }
     [SerializeField] private int amountOfAttacks;
     [SerializeField] private float cloneCooldown;
     [SerializeField] private float blackholeDuration;
     [Space]
-    [SerializeField] private GameObject blackHolePrefab;
+    [SerializeField] private GameObject blackholePrefab;
     [SerializeField] private float maxSize;
     [SerializeField] private float growSpeed;
     [SerializeField] private float shrinkSpeed;
@@ -25,7 +25,7 @@ public class Blackhole_Skill : Skill
 
     private void UnlockBlackhole()
     {
-        if (blackHoleUnlockButton.unlocked)
+        if (blackholeUnlockButton.unlocked)
             blackholeUnlocked = true;
 
     }
@@ -40,9 +40,9 @@ public class Blackhole_Skill : Skill
 
 
 
-        GameObject newBlackHole = Instantiate(blackHolePrefab,player.transform.position,Quaternion.identity);
+        GameObject newBlackhole = Instantiate(blackholePrefab,player.transform.position,Quaternion.identity);
 
-        currentBlackhole = newBlackHole.GetComponent<Blackhole_Skill_Controller>();
+        currentBlackhole = newBlackhole.GetComponent<Blackhole_Skill_Controller>();
 
         currentBlackhole.SetupBlackhole(maxSize, growSpeed, shrinkSpeed, amountOfAttacks, cloneCooldown,blackholeDuration);
 
@@ -55,7 +55,7 @@ public class Blackhole_Skill : Skill
     {
         base.Start();
 
-        blackHoleUnlockButton.GetComponent<Button>().onClick.AddListener(UnlockBlackhole);
+        blackholeUnlockButton.GetComponent<Button>().onClick.AddListener(UnlockBlackhole);
     }
 
     protected override void Update()

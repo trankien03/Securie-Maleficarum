@@ -16,14 +16,14 @@ public class Blackhole_Skill_Controller : MonoBehaviour
     private bool canShrink;
     private bool canCreateHotKeys= true;
     private bool cloneAttackReleased;
-    private bool playerCanDisapear = true;
+    private bool playerCanDisappear = true;
 
     private int amountOfAttacks = 4;
     private float cloneAttackCooldown = .3f;
     private float cloneAttackTimer;
 
     private List<Transform> targets = new List<Transform>();
-    private List<GameObject> createdHotKey = new List<GameObject>();
+    private List<GameObject> createdHotKeys = new List<GameObject>();
 
     public bool playerCanExitState {  get; private set; }
 
@@ -38,8 +38,8 @@ public class Blackhole_Skill_Controller : MonoBehaviour
         blackholeTimer = _blackholeDuration;
 
 
-        if (SkillManager.instance.clone.crystalInseadOfClone)
-            playerCanDisapear = false;
+        if (SkillManager.instance.clone.crystalInsteadOfClone)
+            playerCanDisappear = false;
     }
 
     private void Update()
@@ -54,11 +54,11 @@ public class Blackhole_Skill_Controller : MonoBehaviour
             if (targets.Count > 0)
                 ReleaseCloneAttack();
             else
-                FinishBlackHoleAbility();
+                FinishBlackholeAbility();
         }
 
 
-        if (Input.GetKeyDown(KeyCode.R))
+        if (GameInput.GetDown(GameAction.BlackHole))
         {
             ReleaseCloneAttack();
         }
@@ -88,11 +88,11 @@ public class Blackhole_Skill_Controller : MonoBehaviour
         cloneAttackReleased = true;
         canCreateHotKeys = false;
 
-        if (playerCanDisapear)
+        if (playerCanDisappear)
         {
-            playerCanDisapear = false;
+            playerCanDisappear = false;
 
-            PlayerManager.instance.player.fx.MakeTransprent(true);
+            PlayerManager.instance.player.fx.MakeTransparent(true);
 
         }
     }
@@ -112,7 +112,7 @@ public class Blackhole_Skill_Controller : MonoBehaviour
             else
                 xOffset = -2;
 
-            if (SkillManager.instance.clone.crystalInseadOfClone)
+            if (SkillManager.instance.clone.crystalInsteadOfClone)
             {
                 SkillManager.instance.crystal.CreateCrystal();
                 SkillManager.instance.crystal.CurrentCrystalChooseRandomTarget();
@@ -126,12 +126,12 @@ public class Blackhole_Skill_Controller : MonoBehaviour
 
             if (amountOfAttacks <= 0)
             {
-                Invoke("FinishBlackHoleAbility", 1f);
+                Invoke("FinishBlackholeAbility", 1f);
             }
         }
     }
 
-    private void FinishBlackHoleAbility()
+    private void FinishBlackholeAbility()
     {
         DestroyHotKeys();
         playerCanExitState = true;
@@ -141,12 +141,12 @@ public class Blackhole_Skill_Controller : MonoBehaviour
 
     private void DestroyHotKeys()
     {
-        if (createdHotKey.Count <= 0)
+        if (createdHotKeys.Count <= 0)
             return;
 
-        for (int i = 0; i < createdHotKey.Count; i++)
+        for (int i = 0; i < createdHotKeys.Count; i++)
         {
-            Destroy(createdHotKey[i]);
+            Destroy(createdHotKeys[i]);
         }
     }
 
@@ -179,14 +179,14 @@ public class Blackhole_Skill_Controller : MonoBehaviour
             return;
 
         GameObject newHotKey = Instantiate(hotKeyPrefab, collision.transform.position + new Vector3(0, 2), Quaternion.identity);
-        createdHotKey.Add(newHotKey);
+        createdHotKeys.Add(newHotKey);
 
-        KeyCode choosenKey = keyCodeList[Random.Range(0, keyCodeList.Count)];
-        keyCodeList.Remove(choosenKey);
+        KeyCode chosenKey = keyCodeList[Random.Range(0, keyCodeList.Count)];
+        keyCodeList.Remove(chosenKey);
 
         Blackhole_HotKey_Controller newHotKeyScript = newHotKey.GetComponent<Blackhole_HotKey_Controller>();
 
-        newHotKeyScript.SetupHotKey(choosenKey, collision.transform, this);
+        newHotKeyScript.SetupHotKey(chosenKey, collision.transform, this);
     }
 
     public void AddEnemyToList(Transform _enemyTransform) => targets.Add(_enemyTransform);

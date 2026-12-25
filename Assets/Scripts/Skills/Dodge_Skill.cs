@@ -7,21 +7,21 @@ using UnityEngine.UI;
 public class Dodge_Skill : Skill
 {
     [Header("Dodge")]
-    [SerializeField] private UI_SkillTreeSlot unlockDodgeButton;
+    [SerializeField] private UI_SkillTreeSlot dodgeUnlockButton;
     [SerializeField] private int evasionAmount;
     public bool dodgeUnlocked;
 
     [Header("Mirage dodge")]
-    [SerializeField] private UI_SkillTreeSlot unlockMirageDodge;
-    public bool dodgeMirageUnlocked;
+    [SerializeField] private UI_SkillTreeSlot mirageDodgeUnlockButton;
+    public bool mirageDodgeUnlocked;
 
 
     protected override void Start()
     {
         base.Start();
 
-        unlockDodgeButton.GetComponent<Button>().onClick.AddListener(UnlockDodge);
-        unlockMirageDodge.GetComponent<Button>().onClick.AddListener(UnlockMirageDodge);
+        dodgeUnlockButton.GetComponent<Button>().onClick.AddListener(UnlockDodge);
+        mirageDodgeUnlockButton.GetComponent<Button>().onClick.AddListener(UnlockMirageDodge);
     }
 
     protected override void CheckUnlock()
@@ -32,7 +32,7 @@ public class Dodge_Skill : Skill
 
     private void UnlockDodge()
     {
-        if (unlockDodgeButton.unlocked && !dodgeUnlocked)
+        if (dodgeUnlockButton.unlocked && !dodgeUnlocked)
         {
             player.stats.evasion.AddModifier(evasionAmount);
             Inventory.instance.UpdateStatsUI();
@@ -42,13 +42,13 @@ public class Dodge_Skill : Skill
 
     private void UnlockMirageDodge()
     {
-        if (unlockMirageDodge.unlocked)
-            dodgeMirageUnlocked = true;
+        if (mirageDodgeUnlockButton.unlocked)
+            mirageDodgeUnlocked = true;
     }
 
     public void CreateMirageOnDodge()
     {
-        if (dodgeMirageUnlocked)
-            SkillManager.instance.clone.CreateClone(player.transform, new Vector3(2 * player.facingDir,0));
+        if (mirageDodgeUnlocked)
+            SkillManager.instance.clone.CreateClone(player.transform, new Vector3(2 * player.facingDirection,0));
     }
 }

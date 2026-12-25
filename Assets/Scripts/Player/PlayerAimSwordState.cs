@@ -13,7 +13,7 @@ public class PlayerAimSwordState : PlayerState
     {
         base.Enter();
 
-        player.skill.sword.DotsActive(true);
+        player.skill.sword.SetDotsActive(true);
     }
 
     public override void Exit()
@@ -29,14 +29,14 @@ public class PlayerAimSwordState : PlayerState
 
         player.SetZeroVelocity();
 
-        if (Input.GetKeyUp(KeyCode.Mouse1))
+        if (GameInput.GetUp(GameAction.ThrowSword))
             stateMachine.ChangeState(player.idleState);
 
         Vector2 mousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
 
-        if (player.transform.position.x > mousePosition.x && player.facingDir == 1)
+        if (player.transform.position.x > mousePosition.x && player.facingDirection == 1)
             player.Flip();
-        else if(player.transform.position.x < mousePosition.x && player.facingDir == -1)
+        else if(player.transform.position.x < mousePosition.x && player.facingDirection == -1)
             player.Flip();
     }
 }

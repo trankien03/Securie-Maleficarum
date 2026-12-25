@@ -22,14 +22,20 @@ public class PlayerAirState : PlayerState
     {
         base.Update();
 
+        if (GameInput.GetDown(GameAction.Jump) && player.HasJustLeftGround())
+        {
+            stateMachine.ChangeState(player.jumpState);
+            return;
+        }
+
 
         if (player.IsWallDetected())
-            stateMachine.ChangeState(player.wallSlide);
+            stateMachine.ChangeState(player.wallSlideState);
 
         if(player.IsGroundDetected())
             stateMachine.ChangeState(player.idleState);
 
         if (xInput != 0) 
-            player.SetVelocity(player.moveSpeed * .8f * xInput, rb.velocity.y);
+            player.SetVelocity(player.moveSpeed * .8f * xInput, rigidBody.velocity.y);
     }
 }

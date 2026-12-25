@@ -21,18 +21,18 @@ public class Clone_Skill : Skill
     [SerializeField] private bool canAttack;
 
     [Header("Aggresive clone")]
-    [SerializeField] private UI_SkillTreeSlot aggresiveCloneUnlockButton;
-    [SerializeField] private float aggresiveCloneAttackMultiplier;
+    [SerializeField] private UI_SkillTreeSlot aggressiveCloneUnlockButton;
+    [SerializeField] private float aggressiveCloneAttackMultiplier;
     public bool canApplyOnHitEffect { get; private set; }
 
     [Header("Multiple clone")]
-    [SerializeField] private UI_SkillTreeSlot multipleUnlockButton;
+    [SerializeField] private UI_SkillTreeSlot multiCloneUnlockButton;
     [SerializeField] private float multiCloneAttackMultiplier;
     [SerializeField] private bool canDuplicateClone;
     [SerializeField] private float chanceToDuplicate;
     [Header("Crystal instead of clone")]
-    [SerializeField] private UI_SkillTreeSlot crystalInseadUnlockButton;
-    public bool crystalInseadOfClone;
+    [SerializeField] private UI_SkillTreeSlot crystalInsteadUnlockButton;
+    public bool crystalInsteadOfClone;
 
 
     protected override void Start()
@@ -41,16 +41,16 @@ public class Clone_Skill : Skill
 
 
         cloneAttackUnlockButton.GetComponent<Button>().onClick.AddListener(UnlockCloneAttack);
-        aggresiveCloneUnlockButton.GetComponent<Button>().onClick.AddListener(UnlockAggresiveClone);
-        multipleUnlockButton.GetComponent<Button>().onClick.AddListener(UnlockMultiClone);
-        crystalInseadUnlockButton.GetComponent<Button>().onClick.AddListener(UnlockCrystalInstead);
+        aggressiveCloneUnlockButton.GetComponent<Button>().onClick.AddListener(UnlockAggressiveClone);
+        multiCloneUnlockButton.GetComponent<Button>().onClick.AddListener(UnlockMultiClone);
+        crystalInsteadUnlockButton.GetComponent<Button>().onClick.AddListener(UnlockCrystalInstead);
     }
 
     #region Unlock region
     protected override void CheckUnlock()
     {
         UnlockCloneAttack();
-        UnlockAggresiveClone();
+        UnlockAggressiveClone();
         UnlockMultiClone();
         UnlockCrystalInstead();
     }
@@ -64,18 +64,18 @@ public class Clone_Skill : Skill
         }
     }
 
-    private void UnlockAggresiveClone()
+    private void UnlockAggressiveClone()
     {
-        if (aggresiveCloneUnlockButton.unlocked)
+        if (aggressiveCloneUnlockButton.unlocked)
         {
             canApplyOnHitEffect = true;
-            attackMultiplier = aggresiveCloneAttackMultiplier;
+            attackMultiplier = aggressiveCloneAttackMultiplier;
         }
     }
 
     private void UnlockMultiClone()
     {
-        if (multipleUnlockButton.unlocked)
+        if (multiCloneUnlockButton.unlocked)
         {
             canDuplicateClone = true;
             attackMultiplier = multiCloneAttackMultiplier;
@@ -84,9 +84,9 @@ public class Clone_Skill : Skill
 
     private void UnlockCrystalInstead()
     {
-        if(crystalInseadUnlockButton.unlocked)
+        if(crystalInsteadUnlockButton.unlocked)
         {
-            crystalInseadOfClone = true;
+            crystalInsteadOfClone = true;
         }
     }
 
@@ -96,7 +96,7 @@ public class Clone_Skill : Skill
 
     public void CreateClone(Transform _clonePosition,Vector3 _offset)
     {
-        if (crystalInseadOfClone)
+        if (crystalInsteadOfClone)
         {
             SkillManager.instance.crystal.CreateCrystal();
             return;
@@ -111,12 +111,12 @@ public class Clone_Skill : Skill
 
     public void CreateCloneWithDelay(Transform _enemyTransform)
     {
-        StartCoroutine(CloneDelayCorotine(_enemyTransform, new Vector3(2 * player.facingDir, 0)));
+        StartCoroutine(CloneDelayCoroutine(_enemyTransform, new Vector3(2 * player.facingDirection, 0)));
     }
 
-    private IEnumerator CloneDelayCorotine(Transform _trasnform,Vector3 _offset)
+    private IEnumerator CloneDelayCoroutine(Transform _transform,Vector3 _offset)
     {
         yield return new WaitForSeconds(.4f);
-            CreateClone(_trasnform,_offset);
+            CreateClone(_transform,_offset);
     }
 }

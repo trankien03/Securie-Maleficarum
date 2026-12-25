@@ -5,16 +5,16 @@ using UnityEngine;
 public class Clone_Skill_Controller : MonoBehaviour
 {
     private Player player;
-    private SpriteRenderer sr;
-    private Animator anim;
-    [SerializeField] private float colorLoosingSpeed;
+    private SpriteRenderer spriteRenderer;
+    private Animator animator;
+    [SerializeField] private float fadeSpeed;
 
     private float cloneTimer;
     private float attackMultiplier;
     [SerializeField] private Transform attackCheck;
     [SerializeField] private float attackCheckRadius = .8f;
     private Transform closestEnemy;
-    private int facingDir = 1;
+    private int facingDirection = 1;
 
 
     private bool canDuplicateClone;
@@ -22,8 +22,8 @@ public class Clone_Skill_Controller : MonoBehaviour
 
     private void Awake()
     {
-        sr = GetComponent<SpriteRenderer>();
-        anim = GetComponent<Animator>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
+        animator = GetComponent<Animator>();
     }
 
     private void Update()
@@ -32,9 +32,9 @@ public class Clone_Skill_Controller : MonoBehaviour
 
         if (cloneTimer < 0)
         {
-            sr.color = new Color(1, 1, 1, sr.color.a - (Time.deltaTime * colorLoosingSpeed));
+            spriteRenderer.color = new Color(1, 1, 1, spriteRenderer.color.a - (Time.deltaTime * fadeSpeed));
 
-            if (sr.color.a <= 0)
+            if (spriteRenderer.color.a <= 0)
                 Destroy(gameObject);
         }
     }
@@ -42,7 +42,7 @@ public class Clone_Skill_Controller : MonoBehaviour
     public void SetupClone(Transform _newTransform, float _cloneDuration, bool _canAttack, Vector3 _offset, Transform _closestEnemy, bool _canDuplicate,float _chanceToDuplicate,Player _player,float _attackMultiplier)
     {
         if (_canAttack)
-            anim.SetInteger("AttackNumber", Random.Range(1, 3));
+            animator.SetInteger("AttackNumber", Random.Range(1, 3));
 
         attackMultiplier = _attackMultiplier;
         player = _player;
@@ -71,7 +71,7 @@ public class Clone_Skill_Controller : MonoBehaviour
             {
                 //player.stats.DoDamage(hit.GetComponent<CharacterStats>()); // make a new function for clone damage to regulate damage;
 
-                hit.GetComponent<Entity>().SetupKnockbackDir(transform);
+                hit.GetComponent<Entity>().SetupKnockbackDirection(transform);
 
                 PlayerStats playerStats = player.GetComponent<PlayerStats>();
                 EnemyStats enemyStats = hit.GetComponent<EnemyStats>();
@@ -90,7 +90,7 @@ public class Clone_Skill_Controller : MonoBehaviour
                 {
                     if (Random.Range(0, 100) < chanceToDuplicate)
                     {
-                        SkillManager.instance.clone.CreateClone(hit.transform, new Vector3(.5f * facingDir, 0));
+                        SkillManager.instance.clone.CreateClone(hit.transform, new Vector3(.5f * facingDirection, 0));
                     }
                 }
             }
@@ -103,7 +103,7 @@ public class Clone_Skill_Controller : MonoBehaviour
         {
             if (transform.position.x > closestEnemy.position.x)
             {
-                facingDir = -1;
+                facingDirection = -1;
                 transform.Rotate(0, 180, 0);
             }
         }

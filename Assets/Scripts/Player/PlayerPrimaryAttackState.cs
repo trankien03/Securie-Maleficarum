@@ -26,16 +26,16 @@ public class PlayerPrimaryAttackState : PlayerState
         if (comboCounter > 2 || Time.time >= lastTimeAttacked + comboWindow)
             comboCounter = 0;
 
-        player.anim.SetInteger("ComboCounter", comboCounter);
+        player.animator.SetInteger("ComboCounter", comboCounter);
 
 
-        float attackDir = player.facingDir;
+        float attackDirection = player.facingDirection;
 
         if (xInput != 0)
-            attackDir = xInput;
+            attackDirection = xInput;
         
 
-        player.SetVelocity(player.attackMovement[comboCounter].x * attackDir, player.attackMovement[comboCounter].y);
+        player.SetVelocity(player.attackMovement[comboCounter].x * attackDirection, player.attackMovement[comboCounter].y);
 
 
         stateTimer = .1f;

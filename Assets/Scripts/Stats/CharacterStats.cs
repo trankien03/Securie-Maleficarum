@@ -17,7 +17,7 @@ public enum StatType
     magicRes,
     fireDamage,
     iceDamage,
-    lightingDamage
+    lightningDamage
 }
 
 public class CharacterStats : MonoBehaviour
@@ -44,7 +44,7 @@ public class CharacterStats : MonoBehaviour
     [Header("Magic stats")]
     public Stat fireDamage;
     public Stat iceDamage;
-    public Stat lightingDamage;
+    public Stat lightningDamage;
 
 
     public bool isIgnited;   // does damage over time
@@ -58,7 +58,7 @@ public class CharacterStats : MonoBehaviour
     private float shockedTimer;
 
 
-    private float igniteDamageCoodlown = .3f;
+    private float igniteDamageCooldown = .3f;
     private float igniteDamageTimer;
     private int igniteDamage;
     [SerializeField] private GameObject shockStrikePrefab;
@@ -101,13 +101,13 @@ public class CharacterStats : MonoBehaviour
     }
 
 
-    public void MakeVulnerableFor(float _duration) => StartCoroutine(VulnerableCorutine(_duration));
+    public void MakeVulnerableFor(float _duration) => StartCoroutine(VulnerableCoroutine(_duration));
 
-    private IEnumerator VulnerableCorutine(float _duartion)
+    private IEnumerator VulnerableCoroutine(float _duration)
     {
         isVulnerable = true;
 
-        yield return new WaitForSeconds(_duartion);
+        yield return new WaitForSeconds(_duration);
 
         isVulnerable = false;
     }
@@ -139,7 +139,7 @@ public class CharacterStats : MonoBehaviour
         if (TargetCanAvoidAttack(_targetStats))
             return;
 
-        _targetStats.GetComponent<Entity>().SetupKnockbackDir(transform);
+        _targetStats.GetComponent<Entity>().SetupKnockbackDirection(transform);
 
         int totalDamage = damage.GetValue() + strength.GetValue();
 
@@ -152,6 +152,7 @@ public class CharacterStats : MonoBehaviour
         fx.CreateHitFx(_targetStats.transform,criticalStrike);
 
         totalDamage = CheckTargetArmor(_targetStats, totalDamage);
+        _targetStats.OnHitTaken();
         _targetStats.TakeDamage(totalDamage);
 
 
@@ -165,29 +166,42 @@ public class CharacterStats : MonoBehaviour
     {
         int _fireDamage = fireDamage.GetValue();
         int _iceDamage = iceDamage.GetValue();
-        int _lightingDamage = lightingDamage.GetValue();
+        int _lightningDamage = lightningDamage.GetValue();
 
 
 
-        int totalMagicalDamage = _fireDamage + _iceDamage + _lightingDamage + intelligence.GetValue();
+        int totalMagicalDamage = _fireDamage + _iceDamage + _lightningDamage + intelligence.GetValue();
 
         totalMagicalDamage = CheckTargetResistance(_targetStats, totalMagicalDamage);
         _targetStats.TakeDamage(totalMagicalDamage);
 
 
-        if (Mathf.Max(_fireDamage, _iceDamage, _lightingDamage) <= 0)
+        if (Mathf.Max(_fireDamage, _iceDamage, _lightningDamage) <= 0)
             return;
 
 
-        AttemptyToApplyAilements(_targetStats, _fireDamage, _iceDamage, _lightingDamage);
+        TryToApplyAilments(_targetStats, _fireDamage, _iceDamage, _lightningDamage);
 
     }
 
-    private void AttemptyToApplyAilements(CharacterStats _targetStats, int _fireDamage, int _iceDamage, int _lightingDamage)
+    // Extra fire on top of a normal hit, it also sets the target on fire
+    public void DoFireDamage(CharacterStats _targetStats, int _fireDamage)
     {
-        bool canApplyIgnite = _fireDamage > _iceDamage && _fireDamage > _lightingDamage;
-        bool canApplyChill = _iceDamage > _fireDamage && _iceDamage > _lightingDamage;
-        bool canApplyShock = _lightingDamage > _fireDamage && _lightingDamage > _iceDamage;
+        if (_targetStats.isInvincible || _targetStats.isDead)
+            return;
+
+        _targetStats.SetupIgniteDamage(Mathf.RoundToInt(_fireDamage * .2f));
+        _targetStats.TakeDamage(CheckTargetResistance(_targetStats, _fireDamage));
+
+        if (!_targetStats.isDead)
+            _targetStats.ApplyAilments(true, false, false);
+    }
+
+    private void TryToApplyAilments(CharacterStats _targetStats, int _fireDamage, int _iceDamage, int _lightningDamage)
+    {
+        bool canApplyIgnite = _fireDamage > _iceDamage && _fireDamage > _lightningDamage;
+        bool canApplyChill = _iceDamage > _fireDamage && _iceDamage > _lightningDamage;
+        bool canApplyShock = _lightningDamage > _fireDamage && _lightningDamage > _iceDamage;
 
         while (!canApplyIgnite && !canApplyChill && !canApplyShock)
         {
@@ -207,7 +221,7 @@ public class CharacterStats : MonoBehaviour
                 return;
             }
 
-            if (Random.value < .5f && _lightingDamage > 0)
+            if (Random.value < .5f && _lightningDamage > 0)
             {
                 canApplyShock = true;
                 
@@ -221,7 +235,7 @@ public class CharacterStats : MonoBehaviour
             _targetStats.SetupIgniteDamage(Mathf.RoundToInt(_fireDamage * .2f));
 
         if (canApplyShock)
-            _targetStats.SetupShockStrikeDamage(Mathf.RoundToInt(_lightingDamage * .1f));
+            _targetStats.SetupShockStrikeDamage(Mathf.RoundToInt(_lightningDamage * .1f));
 
         _targetStats.ApplyAilments(canApplyIgnite, canApplyChill, canApplyShock);
     }
@@ -306,7 +320,7 @@ public class CharacterStats : MonoBehaviour
         }
 
 
-        if (closestEnemy != null)
+        if (closestEnemy != null && shockStrikePrefab != null)
         {
             GameObject newShockStrike = Instantiate(shockStrikePrefab, transform.position, Quaternion.identity);
             newShockStrike.GetComponent<ShockStrike_Controller>().Setup(shockDamage, closestEnemy.GetComponent<CharacterStats>());
@@ -318,10 +332,10 @@ public class CharacterStats : MonoBehaviour
         {
             DecreaseHealthBy(igniteDamage);
 
-            if (currentHealth < 0 && !isDead)
+            if (currentHealth <= 0 && !isDead)
                 Die();
 
-            igniteDamageTimer = igniteDamageCoodlown;
+            igniteDamageTimer = igniteDamageCooldown;
         }
     }
 
@@ -347,7 +361,7 @@ public class CharacterStats : MonoBehaviour
 
         fx.StartCoroutine("FlashFX");
 
-        if (currentHealth < 0 && !isDead)
+        if (currentHealth <= 0 && !isDead)
             Die();
 
 
@@ -416,6 +430,12 @@ public class CharacterStats : MonoBehaviour
         return totalMagicalDamage;
     }
 
+    // Called once per attack that lands, even though DoDamage deals physical and magical damage separately
+    public virtual void OnHitTaken()
+    {
+
+    }
+
     public virtual void OnEvasion()
     {
 
@@ -480,7 +500,7 @@ public class CharacterStats : MonoBehaviour
         else if (_statType == StatType.magicRes) return magicResistance;
         else if (_statType == StatType.fireDamage) return fireDamage;
         else if (_statType == StatType.iceDamage) return iceDamage;
-        else if (_statType == StatType.lightingDamage) return lightingDamage;
+        else if (_statType == StatType.lightningDamage) return lightningDamage;
 
         return null;
     }

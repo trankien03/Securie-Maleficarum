@@ -20,11 +20,12 @@ public class PlayerBlackholeState : PlayerState
     {
         base.Enter();
 
-        defaultGravity = player.rb.gravityScale;
+        player.ReleaseFromSlope();
+        defaultGravity = player.rigidBody.gravityScale;
 
         skillUsed = false;
         stateTimer = flyTime;
-        rb.gravityScale = 0;
+        rigidBody.gravityScale = 0;
         player.stats.MakeInvincible(true);
     }
 
@@ -32,8 +33,8 @@ public class PlayerBlackholeState : PlayerState
     {
         base.Exit();
 
-        player.rb.gravityScale = defaultGravity;
-        player.fx.MakeTransprent(false);
+        player.rigidBody.gravityScale = defaultGravity;
+        player.fx.MakeTransparent(false);
         player.stats.MakeInvincible(false);
     }
 
@@ -42,11 +43,11 @@ public class PlayerBlackholeState : PlayerState
         base.Update();
 
         if (stateTimer > 0)
-            rb.velocity = new Vector2(0, 15);
+            rigidBody.velocity = new Vector2(0, 15);
 
         if (stateTimer < 0)
         {
-            rb.velocity = new Vector2(0, -.1f);
+            rigidBody.velocity = new Vector2(0, -.1f);
 
             if (!skillUsed)
             {

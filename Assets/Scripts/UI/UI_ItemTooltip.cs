@@ -9,8 +9,6 @@ public class UI_ItemTooltip : UI_ToolTip
     [SerializeField] private TextMeshProUGUI itemTypeText;
     [SerializeField] private TextMeshProUGUI itemDescription;
 
-    [SerializeField] private int defaultFontSize = 32;
-
     public void ShowToolTip(ItemData_Equipment item)
     {
         if (item == null)
@@ -20,15 +18,12 @@ public class UI_ItemTooltip : UI_ToolTip
         itemTypeText.text = item.equipmentType.ToString();
         itemDescription.text = item.GetDescription();
 
-        AdjustFontSize(itemNameText);
-        AdjustPosition();
-
         gameObject.SetActive(true);
+        AdjustPosition();
     }
 
     public void HideToolTip() 
     {
-        itemNameText.fontSize = defaultFontSize;
         gameObject.SetActive(false);
     }
 

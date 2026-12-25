@@ -18,7 +18,7 @@ public class SlimeStunnedState : EnemyState
 
         stateTimer = enemy.stunDuration;
 
-        rb.velocity = new Vector2(-enemy.facingDir * enemy.stunDirection.x, enemy.stunDirection.y);
+        rigidBody.velocity = new Vector2(-enemy.facingDirection * enemy.stunDirection.x, enemy.stunDirection.y);
     }
 
     public override void Exit()
@@ -32,10 +32,10 @@ public class SlimeStunnedState : EnemyState
     {
         base.Update();
 
-        if (rb.velocity.y < .1f && enemy.IsGroundDetected())
+        if (rigidBody.velocity.y < .1f && enemy.IsGroundDetected())
         {
             enemy.fx.Invoke("CancelColorChange", 0);
-            enemy.anim.SetTrigger("StunFold");
+            enemy.animator.SetTrigger("StunFold");
             enemy.stats.MakeInvincible(true);
         }
 

@@ -4,13 +4,13 @@ using UnityEngine;
 
 public class UI_FadeScreen : MonoBehaviour
 {
-    private Animator anim;
+    private Animator animator;
 
     void Start()
     {
-        anim = GetComponent<Animator>();
+        animator = GetComponent<Animator>();
     }
 
-    public void FadeOut() => anim.SetTrigger("fadeOut");
-    public void FadeIn() => anim.SetTrigger("fadeIn");
+    public void FadeOut() => animator.SetTrigger("fadeOut");
+    public void FadeIn() => animator.SetTrigger("fadeIn");
 }

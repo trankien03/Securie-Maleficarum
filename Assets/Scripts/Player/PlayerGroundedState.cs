@@ -22,7 +22,10 @@ public class PlayerGroundedState : PlayerState
     {
         base.Update();
 
-        if (Input.GetKeyDown(KeyCode.R) && player.skill.blackhole.blackholeUnlocked)
+        if (player.IsOnGround())
+            player.RememberGround();
+
+        if (GameInput.GetDown(GameAction.BlackHole) && player.skill.blackhole.blackholeUnlocked)
         {
             if (player.skill.blackhole.cooldownTimer > 0)
             {
@@ -31,23 +34,26 @@ public class PlayerGroundedState : PlayerState
             }
 
 
-            stateMachine.ChangeState(player.blackHole);
+            stateMachine.ChangeState(player.blackholeState);
         }
 
-        if (Input.GetKeyDown(KeyCode.Mouse1) && HasNoSword() && player.skill.sword.swordUnlocked)
-            stateMachine.ChangeState(player.aimSowrd);
+        if (GameInput.GetDown(GameAction.ThrowSword) && HasNoSword() && player.skill.sword.swordUnlocked)
+            stateMachine.ChangeState(player.aimSwordState);
 
-        if (Input.GetKeyDown(KeyCode.Q) && player.skill.parry.parryUnlocked)
-            stateMachine.ChangeState(player.counterAttack);
+        if (GameInput.GetDown(GameAction.Parry) && player.skill.parry.parryUnlocked)
+            stateMachine.ChangeState(player.counterAttackState);
 
-        if (Input.GetKeyDown(KeyCode.Mouse0) || Input.GetKeyDown(KeyCode.J))
-            stateMachine.ChangeState(player.primaryAttack);
+        if (GameInput.GetDown(GameAction.Attack))
+            stateMachine.ChangeState(player.primaryAttackState);
 
-        if (!player.IsGroundDetected())
+        if (!player.IsOnGround())
             stateMachine.ChangeState(player.airState);
 
-        if (Input.GetKeyDown(KeyCode.Space) && player.IsGroundDetected())
+        if (player.WantsToJump() && player.IsOnGround())
             stateMachine.ChangeState(player.jumpState);
+
+        if (GameInput.Get(GameAction.Crouch) && stateMachine.currentState == this)
+            stateMachine.ChangeState(player.crouchState);
     }
 
     private bool HasNoSword()

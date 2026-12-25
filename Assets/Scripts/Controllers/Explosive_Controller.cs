@@ -4,8 +4,8 @@ using UnityEngine;
 
 public class Explosive_Controller : MonoBehaviour
 {
-    private Animator anim;
-    private CharacterStats myStats;
+    private Animator animator;
+    private CharacterStats ownerStats;
     private float growSpeed = 15;
     private float maxSize = 6;
     private float explosionRadius;
@@ -20,17 +20,17 @@ public class Explosive_Controller : MonoBehaviour
         if (maxSize - transform.localScale.x < .5f)
         {
             canGrow = false;
-            anim.SetTrigger("Explode");
+            animator.SetTrigger("Explode");
         }
 
     }
 
 
-    public void SetupExplosive(CharacterStats _myStats,float _growSpeed,float _maxSize,float _radius)
+    public void SetupExplosive(CharacterStats _ownerStats,float _growSpeed,float _maxSize,float _radius)
     {
-        anim= GetComponent<Animator>();
+        animator= GetComponent<Animator>();
 
-        myStats= _myStats;
+        ownerStats= _ownerStats;
         growSpeed= _growSpeed;
         maxSize= _maxSize;
         explosionRadius = _radius;
@@ -45,8 +45,8 @@ public class Explosive_Controller : MonoBehaviour
             if (hit.GetComponent<CharacterStats>() != null)
             {
 
-                hit.GetComponent<Entity>().SetupKnockbackDir(transform);
-                myStats.DoDamage(hit.GetComponent<CharacterStats>());
+                hit.GetComponent<Entity>().SetupKnockbackDirection(transform);
+                ownerStats.DoDamage(hit.GetComponent<CharacterStats>());
 
 
                 hit.GetComponent<Player>()?.fx.ScreenShake(new Vector3(2, 2));

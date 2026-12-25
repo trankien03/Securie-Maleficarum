@@ -15,7 +15,7 @@ public class PlayerFX : EntityFX
 
     [Header("After image fx")]
     [SerializeField] private GameObject afterImagePrefab;
-    [SerializeField] private float colorLooseRate;
+    [SerializeField] private float afterImageFadeSpeed;
     [SerializeField] private float afterImageCooldown;
     private float afterImageCooldownTimer;
     [Space]
@@ -34,7 +34,10 @@ public class PlayerFX : EntityFX
 
     public void ScreenShake(Vector3 _shakePower)
     {
-        screenShake.m_DefaultVelocity = new Vector3(_shakePower.x * player.facingDir, _shakePower.y) * shakeMultiplier;
+        if (!GameSettings.screenShake)
+            return;
+
+        screenShake.m_DefaultVelocity = new Vector3(_shakePower.x * player.facingDirection, _shakePower.y) * shakeMultiplier;
         screenShake.GenerateImpulse();
     }
 
@@ -44,8 +47,8 @@ public class PlayerFX : EntityFX
         if (afterImageCooldownTimer < 0)
         {
             afterImageCooldownTimer = afterImageCooldown;
-            GameObject newAfterImage = Instantiate(afterImagePrefab, transform.position, transform.rotation);
-            newAfterImage.GetComponent<AfterImageFX>().SetupAfterImage(colorLooseRate, sr.sprite);
+            GameObject newAfterImage = Instantiate(afterImagePrefab, spriteRenderer.transform.position, spriteRenderer.transform.rotation);
+            newAfterImage.GetComponent<AfterImageFX>().SetupAfterImage(afterImageFadeSpeed, spriteRenderer.sprite);
         }
     }
 

@@ -14,7 +14,7 @@ public class Parry_Skill : Skill
     [Header("Parry restore")]
     [SerializeField] private UI_SkillTreeSlot restoreUnlockButton;
     [Range(0f,1f)]
-    [SerializeField] private float restoreHealthPerentage;
+    [SerializeField] private float restoreHealthPercentage;
     public bool restoreUnlocked { get; private set; }
 
     [Header("Parry with mirage")]
@@ -28,7 +28,7 @@ public class Parry_Skill : Skill
 
         if (restoreUnlocked)
         {
-            int restoreAmount = Mathf.RoundToInt(player.stats.GetMaxHealthValue() * restoreHealthPerentage);
+            int restoreAmount = Mathf.RoundToInt(player.stats.GetMaxHealthValue() * restoreHealthPercentage);
             player.stats.IncreaseHealthBy(restoreAmount);
         }
 
@@ -67,10 +67,10 @@ public class Parry_Skill : Skill
             parryWithMirageUnlocked = true;
     }
 
-    public void MakeMirageOnParry(Transform _respawnTransform)
+    public void MakeMirageOnParry(Transform _spawnTransform)
     {
         if (parryWithMirageUnlocked)
-            SkillManager.instance.clone.CreateCloneWithDelay(_respawnTransform);
+            SkillManager.instance.clone.CreateCloneWithDelay(_spawnTransform);
     }
 
 }

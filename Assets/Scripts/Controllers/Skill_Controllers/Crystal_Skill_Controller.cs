@@ -4,8 +4,8 @@ using UnityEngine;
 
 public class Crystal_Skill_Controller : MonoBehaviour
 {
-    private Animator anim => GetComponent<Animator>();
-    private CircleCollider2D cd => GetComponent<CircleCollider2D>();
+    private Animator animator => GetComponent<Animator>();
+    private CircleCollider2D bodyCollider => GetComponent<CircleCollider2D>();
     private Player player;
 
     private float crystalExistTimer;
@@ -19,7 +19,7 @@ public class Crystal_Skill_Controller : MonoBehaviour
     private float growSpeed = 5;
 
     private Transform closestTarget;
-    [SerializeField] private LayerMask whatIsEnemy;
+    [SerializeField] private LayerMask enemyLayer;
     public void SetupCrystal(float _crystalDuration,bool _canExplode,bool _canMove,float _moveSpeed,Transform _closestTarget,Player _player)
     {
         player = _player;
@@ -34,7 +34,7 @@ public class Crystal_Skill_Controller : MonoBehaviour
     {
         float radius = SkillManager.instance.blackhole.GetBlackholeRadius();
 
-        Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, radius,whatIsEnemy);
+        Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, radius,enemyLayer);
 
         if(colliders.Length > 0)
             closestTarget = colliders[Random.Range(0, colliders.Length)].transform;
@@ -71,21 +71,21 @@ public class Crystal_Skill_Controller : MonoBehaviour
 
     private void AnimationExplodeEvent()
     {
-        Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, cd.radius);
+        Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, bodyCollider.radius);
 
         foreach (var hit in colliders)
         {
             if (hit.GetComponent<Enemy>() != null)
             {
 
-                hit.GetComponent<Entity>().SetupKnockbackDir(transform);
+                hit.GetComponent<Entity>().SetupKnockbackDirection(transform);
                 player.stats.DoMagicalDamage(hit.GetComponent<CharacterStats>());
 
 
-                ItemData_Equipment equipedAmulet = Inventory.instance.GetEquipment(EquipmentType.Amulet);
+                ItemData_Equipment equippedAmulet = Inventory.instance.GetEquipment(EquipmentType.Amulet);
 
-                if (equipedAmulet != null)
-                    equipedAmulet.Effect(hit.transform);
+                if (equippedAmulet != null)
+                    equippedAmulet.Effect(hit.transform);
             }
         }
     }
@@ -95,7 +95,7 @@ public class Crystal_Skill_Controller : MonoBehaviour
         if (canExplode)
         {
             canGrow = true;
-            anim.SetTrigger("Explode");
+            animator.SetTrigger("Explode");
         }
         else
             SelfDestroy();

@@ -3,57 +3,47 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
-public class GameConditionManager : MonoBehaviour
+public class GameConditionManager : Singleton<GameConditionManager>
 {
-    public static GameConditionManager instance;
-
     [SerializeField] private GameObject winUI;
-    [SerializeField] private TextMeshProUGUI takenHit;
-    [SerializeField] private TextMeshProUGUI timeRemaining;
-    [SerializeField] private TextMeshProUGUI bonus;
-    [SerializeField] private TextMeshProUGUI total;
-    [SerializeField] private TextMeshProUGUI stageRating;
+    public bool stageCleared => winUI.activeSelf;
+    [SerializeField] private TextMeshProUGUI hitsTakenText;
+    [SerializeField] private TextMeshProUGUI timeRemainingText;
+    [SerializeField] private TextMeshProUGUI bonusText;
+    [SerializeField] private TextMeshProUGUI totalText;
+    [SerializeField] private TextMeshProUGUI ratingText;
 
 
     public string stageIndex;
     public int enemyDeathCount = 0;
-    public int maxEnemyCondition = 15;
+    public int enemiesToDefeat = 15;
 
     public int bossDeathCount = 0;
-    public int maxBossCondition = 0;
+    public int bossesToDefeat = 0;
     private float timer;
-    public int hitTaken;
+    public int hitsTaken;
     // Start is called before the first frame update
-
-    private void Awake()
-    {
-        if (instance != null)
-            Destroy(instance.gameObject);
-        else
-            instance = this;
-
-    }
 
     void Start()
     {
        
         enemyDeathCount = 0;
-        hitTaken = 0;
+        hitsTaken = 0;
         timer = 3f;
     }
 
     // Update is called once per frame
-    public void addingEnemyCount()
+    public void AddEnemyDeath()
     {
         enemyDeathCount++;
     }
-    public void addingBossCount()
+    public void AddBossDeath()
     {
         bossDeathCount++;
     }
-    public void takeHit()
+    public void CountHitTaken()
     {
-        hitTaken++;
+        hitsTaken++;
     }
 
     private void ShowResult()
@@ -63,83 +53,81 @@ public class GameConditionManager : MonoBehaviour
         float totalPoint = 1000;
         GameManager.instance.PauseGame(true);
         //TimeRemainning
-        float timeRe = UI_Timer.instance.getTime();
-        if (timeRe > 120)
+        float timeLeft = UI_Timer.instance.GetTime();
+        if (timeLeft > 120)
         {
             totalPoint += 1000;
-            timeRemaining.text = "Time remaining >120 sec: " + Mathf.FloorToInt(timeRe) + " (+1000)";
+            timeRemainingText.text = ResultLine(FormatTime(timeLeft), true);
         }
         else
         {
-            timeRemaining.text = "Time remaining >120 sec: " + Mathf.FloorToInt(timeRe) + " (Failed)";
+            timeRemainingText.text = ResultLine(FormatTime(timeLeft), false);
         }
         //Hit Taken
-        if (hitTaken <= 20)
+        if (hitsTaken <= 20)
         {
             totalPoint += 1000;
-            takenHit.text = "Take less than 20 hit: " + hitTaken + "/20 (+1000)";
+            hitsTakenText.text = ResultLine(hitsTaken.ToString(), true);
         }
         else
         {
-            takenHit.text = "Take less than 20 hit: " + hitTaken + "/20 (Failed)";
+            hitsTakenText.text = ResultLine(hitsTaken.ToString(), false);
         }
         //Bonus
-        float bonusPoint = (100 - hitTaken * 5) + (timeRe * 3);
+        float bonusPoint = (100 - hitsTaken * 5) + (timeLeft * 3);
         totalPoint += bonusPoint;
-        bonus.text = "Bonus: " + Mathf.FloorToInt(bonusPoint);
+        bonusText.text = "<pos=45%><color=#E3A444>" + Mathf.FloorToInt(bonusPoint).ToString("+0;-0;0") + "</color>";
         //Total
-        if (totalPoint > StagePoint.instance.getCurrentPoint(stageIndex))
+        if (totalPoint > StagePoint.instance.GetCurrentPoint(stageIndex))
         {
-            StagePoint.instance.applyHighestPoint(stageIndex, totalPoint);
-            total.text = "Total: " + Mathf.FloorToInt(totalPoint) + " (NEW)";
+            StagePoint.instance.ApplyHighestPoint(stageIndex, totalPoint);
+            totalText.text = Mathf.FloorToInt(totalPoint) + "<pos=45%><size=60%><color=#E3A444>New best</color></size>";
             SaveManager.instance.SaveGame();
         }
         else
         {
-            total.text = "Total: " + Mathf.FloorToInt(totalPoint);
+            totalText.text = Mathf.FloorToInt(totalPoint).ToString();
         }
         //Rating
-        string rating = "F";
-
-        if (totalPoint < 2000)
-        {
-            rating = "C";
-        }
-        if (totalPoint >= 2000 && totalPoint < 2500)
-        {
-            rating = "B";
-        }
-        if (totalPoint >= 2500 && totalPoint < 3000)
-        {
-            rating = "A";
-        }
-        if (totalPoint >= 3000 && totalPoint < 3500)
-        {
-            rating = "S";
-        }
-        if (totalPoint >= 3500)
-        {
-            rating = "SS";
-        }
-
-
-        stageRating.text = "Rating: " + rating;
+        ratingText.text = GetRating(totalPoint);
     } 
 
-    public string getCondition()
+    // Also used by the main menu, so both screens always show the same rating
+    // what the player did, then the points it earned
+    private static string ResultLine(string _result, bool _passed)
     {
-        if (maxBossCondition == 0)
+        return _result + "<pos=45%>" + (_passed ? "<color=#E3A444>+1000</color>" : "<color=#A79F95>No bonus</color>");
+    }
+
+    private static string FormatTime(float _seconds)
+    {
+        int seconds = Mathf.FloorToInt(_seconds);
+        return seconds / 60 + ":" + (seconds % 60).ToString("00");
+    }
+
+    public static string GetRating(float _points)
+    {
+        if (_points < 2000) return "C";
+        if (_points < 2500) return "B";
+        if (_points < 3000) return "A";
+        if (_points < 3500) return "S";
+        return "SS";
+    }
+
+    public string GetConditionText()
+    {
+        if (bossesToDefeat == 0)
         {
-            string str = "DEFEATED: " + enemyDeathCount + "/" + maxEnemyCondition;
+            string str = "Defeated " + enemyDeathCount + "/" + enemiesToDefeat;
             return str;
         }
-        string str1 = "BOSS: " + bossDeathCount + "/" + maxBossCondition;
+        string str1 = "Boss " + bossDeathCount + "/" + bossesToDefeat;
         return str1;
     }
     void FixedUpdate()
     {
-        if ((maxBossCondition == 0 && enemyDeathCount >= maxEnemyCondition) 
-            || (maxBossCondition != 0 && bossDeathCount >= maxBossCondition))
+        if ((bossesToDefeat == 0 && enemyDeathCount >= enemiesToDefeat) 
+            || (bossesToDefeat != 0 && bossDeathCount >= bossesToDefeat))
         {
             timer = timer - Time.deltaTime;
             if (timer <=0 ) ShowResult();

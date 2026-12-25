@@ -67,7 +67,9 @@ public class FileDataHandler
                     }
                 }
 
-                if (encryptData)
+                // Plain saves always start with '{'. Checking the file instead of encryptData
+                // means a scene with the wrong setting can't make the save unreadable.
+                if (!dataToLoad.StartsWith("{"))
                     dataToLoad = EncryptDecrypt(dataToLoad);
 
                 loadData = JsonUtility.FromJson<GameData>(dataToLoad);
